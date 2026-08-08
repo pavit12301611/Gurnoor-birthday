@@ -3,18 +3,24 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Gurnoor's Birthday 🎉</title>
+<title>Gurnoor's Birthday Celebration 🎉 • 24-Hour Surprise Vault</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Pacifico&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Pacifico&family=Poppins:wght@300;400;600;800&family=Righteous&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --pink: #ff5fa2;
-    --purple: #8a5cff;
-    --blue: #5fb8ff;
-    --gold: #ffd86b;
-    --bg1: #1b1035;
-    --bg2: #2a1559;
+    --pink: #ff4785;
+    --hot-pink: #ff1e78;
+    --purple: #7b2cbf;
+    --violet: #5a189a;
+    --blue: #4cc9f0;
+    --gold: #ffd166;
+    --mint: #06d6a0;
+    --bg1: #0f051d;
+    --bg2: #240b46;
+    --bg3: #1a0933;
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.18);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -24,14 +30,16 @@
     font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     color: #fff;
     overflow-x: hidden;
+    scroll-behavior: smooth;
   }
 
   body {
-    background: linear-gradient(135deg, var(--bg1), var(--bg2), #0d1340);
+    background: linear-gradient(135deg, var(--bg1), var(--bg2), #140836, #2d0e52);
     background-size: 400% 400%;
-    animation: bgShift 18s ease infinite;
+    animation: bgShift 16s ease infinite;
     min-height: 100vh;
     position: relative;
+    user-select: none;
   }
 
   @keyframes bgShift {
@@ -40,7 +48,17 @@
     100% { background-position: 0% 50%; }
   }
 
-  /* floating stars / particles */
+  /* Screen shake animation for horn */
+  @keyframes shake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(-6px, 4px) rotate(-1deg); }
+    40% { transform: translate(6px, -4px) rotate(1deg); }
+    60% { transform: translate(-4px, -2px) rotate(0deg); }
+    80% { transform: translate(4px, 2px) rotate(-0.5deg); }
+  }
+  .shake-screen { animation: shake 0.45s ease-in-out; }
+
+  /* floating stars / background canvas */
   .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
   .star {
     position: absolute;
@@ -50,8 +68,21 @@
     opacity: .6;
     animation: twinkle var(--dur, 4s) ease-in-out infinite, floatUp var(--dur2, 12s) linear infinite;
   }
-  @keyframes twinkle { 0%,100% { opacity: .2; } 50% { opacity: 1; } }
-  @keyframes floatUp { from { transform: translateY(0); } to { transform: translateY(-40px); } }
+  @keyframes twinkle { 0%,100% { opacity: .2; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.4); } }
+  @keyframes floatUp { from { transform: translateY(0); } to { transform: translateY(-50px); } }
+
+  /* interactive click spark */
+  .click-spark {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 1.2rem;
+    animation: sparkFly 0.8s ease-out forwards;
+  }
+  @keyframes sparkFly {
+    0% { opacity: 1; transform: translate(0, 0) scale(0.5); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.5); }
+  }
 
   /* ===================== COUNTDOWN SCREEN ===================== */
   #countdown {
@@ -63,62 +94,269 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 24px;
+    padding: 30px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 71, 133, 0.15);
+    border: 1px solid rgba(255, 71, 133, 0.4);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: clamp(0.75rem, 2.2vw, 0.95rem);
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    box-shadow: 0 0 25px rgba(255, 71, 133, 0.25);
+    animation: pulseBadge 2.5s infinite;
+  }
+  @keyframes pulseBadge {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 71, 133, 0.2); }
+    50% { transform: scale(1.04); box-shadow: 0 0 32px rgba(255, 71, 133, 0.5); }
   }
 
   .cd-title {
     font-family: 'Pacifico', cursive;
-    font-size: clamp(1.6rem, 5vw, 3rem);
-    color: var(--gold);
-    text-shadow: 0 0 18px rgba(255,216,107,.6);
-    margin-bottom: 6px;
+    font-size: clamp(2.2rem, 7vw, 4.2rem);
+    background: linear-gradient(90deg, var(--gold), var(--pink), var(--blue), var(--gold));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: hue 8s ease infinite;
+    text-shadow: 0 0 30px rgba(255,216,107,.3);
+    margin-bottom: 10px;
   }
+  @keyframes hue {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
   .cd-sub {
-    font-weight: 300;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    font-size: clamp(.7rem, 2.2vw, 1rem);
-    opacity: .85;
-    margin-bottom: 38px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    font-size: clamp(0.9rem, 2.4vw, 1.15rem);
+    opacity: 0.9;
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+    color: #e0d5ff;
+  }
+  .cd-sub b { color: var(--gold); }
+
+  .timer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 35px;
   }
 
   .timer {
     display: flex;
-    gap: clamp(10px, 3vw, 28px);
+    gap: clamp(10px, 2.5vw, 24px);
     flex-wrap: wrap;
     justify-content: center;
+    margin-bottom: 26px;
   }
+
   .time-box {
-    background: rgba(255,255,255,.07);
-    border: 1px solid rgba(255,255,255,.15);
-    backdrop-filter: blur(8px);
-    border-radius: 18px;
-    padding: clamp(14px, 3vw, 26px) clamp(16px, 4vw, 34px);
-    min-width: clamp(70px, 18vw, 130px);
-    box-shadow: 0 10px 40px rgba(0,0,0,.35), inset 0 0 20px rgba(255,255,255,.05);
+    background: linear-gradient(145deg, rgba(255,255,255,0.11), rgba(255,255,255,0.04));
+    border: 1px solid rgba(255,255,255,0.22);
+    backdrop-filter: blur(14px);
+    border-radius: 22px;
+    padding: clamp(16px, 3vw, 26px) clamp(16px, 3.5vw, 32px);
+    min-width: clamp(75px, 19vw, 130px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
   }
+  .time-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--pink));
+  }
+  .time-box:hover {
+    transform: translateY(-6px) scale(1.03);
+    border-color: var(--pink);
+  }
+
   .time-num {
-    font-size: clamp(2rem, 8vw, 4.4rem);
-    font-weight: 800;
+    font-family: 'Righteous', 'Fredoka', cursive;
+    font-size: clamp(2.4rem, 8vw, 4.6rem);
+    font-weight: 700;
     line-height: 1;
-    background: linear-gradient(180deg, #fff, var(--pink));
+    background: linear-gradient(180deg, #ffffff, #ffd1ec);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    text-shadow: 0 0 30px rgba(255,95,162,.35);
+    text-shadow: 0 0 25px rgba(255, 71, 133, 0.4);
   }
+
   .time-label {
-    margin-top: 10px;
-    font-size: clamp(.6rem, 1.8vw, .85rem);
+    margin-top: 8px;
+    font-size: clamp(0.65rem, 1.8vw, 0.85rem);
     letter-spacing: 2px;
     text-transform: uppercase;
-    opacity: .8;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* 24h Progress bar */
+  .progress-wrap {
+    width: 100%;
+    max-width: 540px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 40px;
+    padding: 6px;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.4);
+    position: relative;
+    margin-bottom: 10px;
+  }
+  .progress-bar {
+    height: 18px;
+    background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink), var(--gold));
+    background-size: 200% 100%;
+    border-radius: 30px;
+    width: 0%;
+    transition: width 0.5s ease;
+    position: relative;
+    box-shadow: 0 0 15px rgba(255, 71, 133, 0.6);
+  }
+  .progress-icon {
+    position: absolute;
+    right: -14px;
+    top: -11px;
+    font-size: 1.6rem;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+    animation: bounceIcon 1.5s infinite alternate;
+  }
+  @keyframes bounceIcon {
+    from { transform: translateY(0) rotate(0deg); }
+    to { transform: translateY(-4px) rotate(12deg); }
+  }
+  .progress-label {
+    font-size: 0.8rem;
+    color: #ffd86b;
+    margin-top: 6px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* Waiting zone interactive games */
+  .waiting-zone {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  .btn {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #1b1035;
+    background: linear-gradient(135deg, var(--gold), var(--pink));
+    padding: 13px 26px;
+    border-radius: 50px;
+    box-shadow: 0 8px 25px rgba(255, 71, 133, 0.4);
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .btn:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 14px 34px rgba(255, 71, 133, 0.65);
+    background: linear-gradient(135deg, #ffe285, #ff6fa7);
+  }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-outline {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  }
+  .btn-outline:hover {
+    background: rgba(255,255,255,0.18);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .btn-purple {
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(138, 92, 255, 0.45);
+  }
+  .btn-purple:hover {
+    background: linear-gradient(135deg, #7ad3ff, #9e75ff);
+    box-shadow: 0 14px 34px rgba(138, 92, 255, 0.7);
+  }
+
+  .btn-mint {
+    background: linear-gradient(135deg, var(--mint), var(--blue));
+    color: #0c1a2e;
+    box-shadow: 0 8px 25px rgba(6, 214, 160, 0.4);
+  }
+
+  .score-badge {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--mint);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
 
   .cd-note {
-    margin-top: 42px;
-    font-size: .85rem;
-    opacity: .6;
+    margin-top: 36px;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    max-width: 500px;
+    line-height: 1.5;
+  }
+
+  /* Floating Pop-able balloons on countdown screen */
+  .pop-balloon {
+    position: fixed;
+    bottom: -120px;
+    font-size: 2.8rem;
+    z-index: 3;
+    cursor: pointer;
+    animation: floatBalloon linear forwards;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+    transition: transform 0.2s;
+  }
+  .pop-balloon:hover {
+    transform: scale(1.25);
+  }
+  @keyframes floatBalloon {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-120vh) rotate(15deg); opacity: 0; }
   }
 
   /* ===================== BIRTHDAY SCREEN ===================== */
@@ -127,184 +365,852 @@
     z-index: 2;
     display: none;
     min-height: 100vh;
-    padding: 60px 20px 80px;
+    padding: 50px 20px 90px;
     text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
   }
-  #birthday.show { display: block; animation: fadeUp 1.2s ease both; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+  #birthday.show {
+    display: block;
+    animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
 
-  .cake {
-    font-size: clamp(5rem, 18vw, 9rem);
-    animation: bounce 2.5s ease-in-out infinite;
-    filter: drop-shadow(0 10px 25px rgba(255,95,162,.5));
+  .unlocked-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(90deg, rgba(255, 216, 107, 0.2), rgba(255, 71, 133, 0.2));
+    border: 1px solid var(--gold);
+    padding: 8px 24px;
+    border-radius: 50px;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    box-shadow: 0 0 25px rgba(255, 216, 107, 0.35);
   }
-  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
 
   .hb-title {
     font-family: 'Pacifico', cursive;
-    font-size: clamp(2.4rem, 11vw, 6rem);
-    background: linear-gradient(90deg, var(--pink), var(--gold), var(--blue), var(--purple));
+    font-size: clamp(2.6rem, 10vw, 6.5rem);
+    background: linear-gradient(90deg, var(--pink), var(--gold), var(--blue), var(--mint), var(--pink));
     background-size: 300% 300%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     animation: hue 6s ease infinite;
-    margin: 6px 0 4px;
+    margin: 4px 0;
+    line-height: 1.1;
   }
-  @keyframes hue { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
 
   .hb-name {
-    font-weight: 800;
-    font-size: clamp(1.4rem, 6vw, 3rem);
-    letter-spacing: 4px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 7vw, 4rem);
+    letter-spacing: 6px;
     color: #fff;
-    text-shadow: 0 0 22px rgba(255,216,107,.7);
-    margin-bottom: 24px;
+    text-shadow: 0 0 30px rgba(255, 216, 107, 0.8), 0 0 60px rgba(255, 71, 133, 0.6);
+    margin-bottom: 35px;
+    display: inline-block;
+    position: relative;
+  }
+  .hb-name::after {
+    content: '👑';
+    position: absolute;
+    top: -22px;
+    right: -36px;
+    font-size: 0.7em;
+    transform: rotate(15deg);
+    animation: crownFloat 2s ease-in-out infinite alternate;
+  }
+  @keyframes crownFloat {
+    from { transform: rotate(12deg) translateY(0); }
+    to { transform: rotate(18deg) translateY(-8px); }
   }
 
-  .message {
-    max-width: 640px;
-    margin: 0 auto 30px;
-    font-weight: 300;
-    font-size: clamp(.95rem, 2.6vw, 1.15rem);
-    line-height: 1.8;
-    background: rgba(255,255,255,.06);
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 20px;
-    padding: 26px 28px;
+  /* ===================== INTERACTIVE CAKE & CANDLES ===================== */
+  .cake-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 10px auto 40px;
+    position: relative;
   }
-  .message b { color: var(--gold); font-weight: 600; }
+
+  .cake-stage {
+    position: relative;
+    width: 240px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+    cursor: pointer;
+  }
+
+  /* Cake svg illustration */
+  .cake-svg {
+    width: 210px;
+    height: auto;
+    filter: drop-shadow(0 15px 30px rgba(255, 71, 133, 0.5));
+    transition: transform 0.3s;
+  }
+  .cake-stage:hover .cake-svg {
+    transform: scale(1.05);
+  }
+
+  /* Candles overlay */
+  .candles-wrap {
+    position: absolute;
+    top: 14px;
+    display: flex;
+    gap: 34px;
+    justify-content: center;
+    z-index: 5;
+  }
+
+  .candle {
+    position: relative;
+    width: 14px;
+    height: 48px;
+    background: linear-gradient(180deg, #fff, #ffe3ec);
+    border-radius: 4px;
+    box-shadow: inset 0 -4px 0 rgba(255, 71, 133, 0.5), 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .candle:nth-child(1) { background: linear-gradient(180deg, #fff, #a0e8ff); }
+  .candle:nth-child(2) { background: linear-gradient(180deg, #fff, #ffd86b); height: 56px; top: -8px; }
+  .candle:nth-child(3) { background: linear-gradient(180deg, #fff, #ff9cd2); }
+
+  .candle-flame {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 24px;
+    background: radial-gradient(ellipse at bottom, #fff 0%, #ffe066 35%, #ff5fa2 75%, transparent 100%);
+    border-radius: 50% 50% 35% 35%;
+    filter: drop-shadow(0 0 10px #ffb703) drop-shadow(0 0 20px #fb8500);
+    transform-origin: center bottom;
+    animation: flicker 0.8s ease-in-out infinite alternate;
+    cursor: pointer;
+  }
+  @keyframes flicker {
+    0% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 0.95; }
+    50% { transform: translateX(-50%) scale(1.08, 0.95) rotate(2deg); opacity: 1; }
+    100% { transform: translateX(-50%) scale(0.95, 1.05) rotate(-1deg); opacity: 0.9; }
+  }
+
+  .candle-flame.blown {
+    display: none;
+  }
+
+  .candle-smoke {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 30px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .candle.is-blown .candle-smoke {
+    animation: smokeRise 1.6s ease-out forwards;
+  }
+  @keyframes smokeRise {
+    0% { opacity: 0.8; transform: translateX(-50%) translateY(0) scale(0.5); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-35px) scale(2); }
+  }
+
+  .cake-instructions {
+    font-size: 0.95rem;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 5px;
+    text-shadow: 0 0 10px rgba(0,0,0,0.5);
+  }
+
+  .wish-granted-msg {
+    display: none;
+    background: linear-gradient(135deg, rgba(6, 214, 160, 0.2), rgba(76, 201, 240, 0.2));
+    border: 1px solid var(--mint);
+    border-radius: 20px;
+    padding: 16px 28px;
+    max-width: 650px;
+    margin: 15px auto 5px;
+    font-weight: 600;
+    color: #fff;
+    box-shadow: 0 0 30px rgba(6, 214, 160, 0.35);
+    animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .wish-granted-msg.show { display: block; }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* ===================== MESSAGE CARD ===================== */
+  .message {
+    max-width: 760px;
+    margin: 0 auto 40px;
+    font-weight: 400;
+    font-size: clamp(1rem, 2.4vw, 1.2rem);
+    line-height: 1.85;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px);
+    border-radius: 28px;
+    padding: clamp(26px, 5vw, 42px) clamp(22px, 5vw, 42px);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+    position: relative;
+  }
+  .message b {
+    color: var(--gold);
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255,216,107,0.3);
+  }
+  .message .highlight {
+    background: linear-gradient(90deg, var(--pink), var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+  }
+
+  /* ===================== POLAROID GALLERY ===================== */
+  .section-heading {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    margin: 30px 0 10px;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(255,255,255,0.4);
+  }
+  .section-sub {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    margin-bottom: 28px;
+  }
 
   .gallery {
     display: flex;
-    gap: 16px;
+    gap: clamp(18px, 4vw, 28px);
     justify-content: center;
     flex-wrap: wrap;
-    margin: 10px auto 34px;
-    max-width: 760px;
+    margin: 10px auto 45px;
+    max-width: 960px;
   }
-  .photo {
-    width: clamp(120px, 28vw, 180px);
-    height: clamp(120px, 28vw, 180px);
-    border-radius: 18px;
-    background: rgba(255,255,255,.08);
-    border: 2px dashed rgba(255,255,255,.25);
+
+  .polaroid {
+    width: clamp(160px, 38vw, 210px);
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px 12px 18px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    position: relative;
+    color: #2b1d42;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .polaroid:nth-child(1) { transform: rotate(-4deg); }
+  .polaroid:nth-child(2) { transform: rotate(3deg); }
+  .polaroid:nth-child(3) { transform: rotate(-2deg); }
+  .polaroid:nth-child(4) { transform: rotate(5deg); }
+
+  .polaroid:hover {
+    transform: translateY(-10px) scale(1.06) rotate(0deg) !important;
+    box-shadow: 0 20px 45px rgba(255, 71, 133, 0.5);
+    z-index: 10;
+  }
+
+  /* tape on polaroid */
+  .polaroid::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 60px;
+    height: 20px;
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(0,0,0,0.08);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .polaroid-img-wrap {
+    width: 100%;
+    height: clamp(140px, 34vw, 180px);
+    background: linear-gradient(135deg, #f0e6ff, #ffd9eb);
+    border-radius: 4px;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2.4rem;
-    overflow: hidden;
     position: relative;
   }
-  .photo img { width: 100%; height: 100%; object-fit: cover; }
-  .photo span { opacity: .55; font-size: .8rem; text-align: center; padding: 8px; }
-
-  .btn {
-    cursor: pointer;
-    border: none;
-    font-family: inherit;
-    font-weight: 600;
-    font-size: 1rem;
-    color: #1b1035;
-    background: linear-gradient(135deg, var(--gold), var(--pink));
-    padding: 14px 30px;
-    border-radius: 40px;
-    box-shadow: 0 8px 30px rgba(255,95,162,.5);
-    transition: transform .2s ease, box-shadow .2s ease;
-    margin: 6px;
+  .polaroid-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
   }
-  .btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 38px rgba(255,95,162,.7); }
-  .btn:active { transform: scale(.97); }
+  .polaroid:hover .polaroid-img-wrap img { transform: scale(1.08); }
+
+  .polaroid-caption {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-top: 12px;
+    color: #4a1c78;
+    text-align: center;
+  }
+
+  /* Cute default illustrated card when photo missing */
+  .polaroid-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1f0b3b, #431677);
+    color: #fff;
+  }
+  .polaroid-placeholder .ph-icon { font-size: 2.5rem; margin-bottom: 4px; }
+  .polaroid-placeholder .ph-title { font-size: 0.78rem; font-weight: 600; color: var(--gold); }
+  .polaroid-placeholder .ph-sub { font-size: 0.65rem; opacity: 0.7; margin-top: 2px; }
+
+  /* ===================== INTERACTIVE GIFTS BOXES ===================== */
+  .gifts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    max-width: 960px;
+    margin: 10px auto 45px;
+  }
+
+  .gift-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 24px;
+    padding: 26px 20px;
+    backdrop-filter: blur(14px);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .gift-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 16px 35px rgba(255, 216, 107, 0.25);
+  }
+
+  .gift-box-icon {
+    font-size: 3.5rem;
+    margin-bottom: 12px;
+    transition: transform 0.4s;
+    display: inline-block;
+  }
+  .gift-card:hover .gift-box-icon {
+    transform: scale(1.15) rotate(10deg);
+  }
+
+  .gift-card-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .gift-card-hint {
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+
+  .gift-content {
+    display: none;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed rgba(255,255,255,0.25);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #fff;
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .gift-card.opened .gift-content { display: block; }
+  .gift-card.opened .gift-card-hint { display: none; }
+  .gift-card.opened {
+    background: linear-gradient(145deg, rgba(255, 71, 133, 0.18), rgba(138, 92, 255, 0.18));
+    border-color: var(--pink);
+  }
+
+  /* ===================== PARTY CONTROLS PANEL ===================== */
+  .party-controls {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 30px;
+    padding: 28px 24px;
+    max-width: 820px;
+    margin: 20px auto 40px;
+    backdrop-filter: blur(16px);
+  }
+  .controls-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  /* music equalizer waves */
+  .eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 16px;
+    margin-left: 6px;
+  }
+  .eq-bar {
+    width: 3px;
+    background: #1b1035;
+    border-radius: 2px;
+    height: 4px;
+  }
+  .playing .eq-bar:nth-child(1) { animation: eq 0.5s ease infinite alternate; }
+  .playing .eq-bar:nth-child(2) { animation: eq 0.3s ease infinite alternate 0.1s; }
+  .playing .eq-bar:nth-child(3) { animation: eq 0.6s ease infinite alternate 0.2s; }
+  .playing .eq-bar:nth-child(4) { animation: eq 0.4s ease infinite alternate 0.15s; }
+  @keyframes eq {
+    0% { height: 4px; }
+    100% { height: 16px; }
+  }
 
   /* balloons */
   .balloon {
     position: fixed;
     bottom: -160px;
-    font-size: 3rem;
+    font-size: 3.2rem;
     z-index: 1;
     animation: rise linear infinite;
     pointer-events: none;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.3));
   }
   @keyframes rise {
     0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
     10%  { opacity: 1; }
-    100% { transform: translateY(-120vh) rotate(15deg); opacity: 0; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-120vh) rotate(18deg); opacity: 0; }
   }
 
-  canvas#confetti { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+  /* confetti canvas */
+  canvas#confetti {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+  }
 
-  footer { margin-top: 40px; opacity: .5; font-size: .8rem; }
+  /* modal for photo zoom & compliments */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 4, 23, 0.85);
+    backdrop-filter: blur(12px);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .modal-overlay.active {
+    display: flex;
+    opacity: 1;
+  }
+  .modal-box {
+    background: linear-gradient(145deg, #2b1154, #190933);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 28px;
+    padding: 30px;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .modal-overlay.active .modal-box {
+    transform: scale(1);
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 20px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: #fff;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: rgba(255, 71, 133, 0.6); }
+
+  .modal-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 15px;
+  }
+  .modal-body {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+  .modal-img {
+    max-width: 100%;
+    max-height: 65vh;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    margin-bottom: 16px;
+  }
+
+  footer {
+    margin-top: 50px;
+    opacity: 0.65;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+  footer b { color: var(--gold); }
 
   @media (max-width: 480px) {
-    .time-box { min-width: 64px; padding: 12px 14px; border-radius: 14px; }
+    .time-box { min-width: 68px; padding: 12px 10px; border-radius: 16px; }
+    .candles-wrap { gap: 24px; }
+    .gifts-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-<!-- floating stars -->
+<!-- Floating Twinkling Stars -->
 <div class="stars" id="stars"></div>
 
-<!-- COUNTDOWN (shown until timer ends) -->
+<!-- ===================== COUNTDOWN SCREEN ===================== -->
 <section id="countdown">
-  <div class="cd-title">Something special is coming…</div>
-  <div class="cd-sub" id="cdSub">Countdown to Gurnoor's Birthday</div>
-  <div class="timer">
-    <div class="time-box"><div class="time-num" id="days">00</div><div class="time-label">Days</div></div>
-    <div class="time-box"><div class="time-num" id="hours">00</div><div class="time-label">Hours</div></div>
-    <div class="time-box"><div class="time-num" id="minutes">00</div><div class="time-label">Minutes</div></div>
-    <div class="time-box"><div class="time-num" id="seconds">00</div><div class="time-label">Seconds</div></div>
+  <div class="pill-badge">🎁 CLASSIFIED SISTER SURPRISE VAULT 🎁</div>
+  <div class="cd-title">Something Special Is Coming…</div>
+  <div class="cd-sub" id="cdSub">
+    The surprise countdown runs for a <b>single 24-hour day</b> — once it unlocks, <b>it stays unlocked forever</b>!
   </div>
-  <div class="cd-note">The surprise unlocks automatically when the timer hits zero 💝</div>
+
+  <div class="timer-container">
+    <div class="timer">
+      <div class="time-box"><div class="time-num" id="days">00</div><div class="time-label">Days</div></div>
+      <div class="time-box"><div class="time-num" id="hours">00</div><div class="time-label">Hours</div></div>
+      <div class="time-box"><div class="time-num" id="minutes">00</div><div class="time-label">Minutes</div></div>
+      <div class="time-box"><div class="time-num" id="seconds">00</div><div class="time-label">Seconds</div></div>
+    </div>
+
+    <!-- Single Day 24h Progress Bar -->
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-icon" id="progressIcon">🚀</div>
+      </div>
+    </div>
+    <div class="progress-label" id="progressText">0% of Single-Day Countdown Completed</div>
+  </div>
+
+  <!-- Interactive Fun Waiting Zone -->
+  <div class="waiting-zone">
+    <button class="btn btn-outline" id="complimentBtn">✨ Sister Fact Generator</button>
+    <div class="score-badge" id="balloonScoreBadge">🎈 Balloons Popped: 0</div>
+    <button class="btn btn-purple" id="skipTimerBtn" title="Test the birthday screen immediately without waiting 24 hours">
+      ⚡ Instant Reveal (Demo Mode)
+    </button>
+  </div>
+
+  <div class="cd-note">
+    💡 <b>Tip:</b> Click anywhere on the screen for sparkle fireworks, or click floating balloons to pop them while waiting!
+  </div>
 </section>
 
-<!-- BIRTHDAY (hidden until timer ends) -->
+
+<!-- ===================== BIRTHDAY CELEBRATION SCREEN ===================== -->
 <section id="birthday">
-  <div class="cake">🎂</div>
+  <div class="unlocked-banner">🎉 SURPRISE PERMANENTLY UNLOCKED 🎉</div>
+  
   <h1 class="hb-title">Happy Birthday</h1>
   <div class="hb-name">GURNOOR</div>
 
+  <!-- INTERACTIVE BIRTHDAY CAKE WITH BLOWABLE CANDLES -->
+  <div class="cake-section">
+    <div class="cake-stage" id="cakeStage" title="Click candles to blow them out!">
+      <div class="candles-wrap">
+        <!-- Candle 1 -->
+        <div class="candle" id="candle1">
+          <div class="candle-flame"></div>
+          <div class="candle-smoke"></div>
+        </div>
+        <!-- Candle 2 -->
+        <div class="candle" id="candle2">
+          <div class="candle-flame"></div>
+          <div class="candle-smoke"></div>
+        </div>
+        <!-- Candle 3 -->
+        <div class="candle" id="candle3">
+          <div class="candle-flame"></div>
+          <div class="candle-smoke"></div>
+        </div>
+      </div>
+
+      <!-- Cute SVG Birthday Cake -->
+      <svg class="cake-svg" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Cake Base Tier -->
+        <rect x="25" y="85" width="150" height="65" rx="14" fill="#FF5FA2"/>
+        <path d="M25 105C40 105 40 115 55 115C70 115 70 105 85 105C100 105 100 115 115 115C130 115 130 105 145 105C160 105 160 115 175 115V85H25V105Z" fill="#FFF0F5"/>
+        <!-- Cake Top Tier -->
+        <rect x="45" y="40" width="110" height="50" rx="12" fill="#8A5CFF"/>
+        <path d="M45 58C58 58 58 66 71 66C84 66 84 58 97 58C110 58 110 66 123 66C136 66 136 58 155 58V40H45V58Z" fill="#FFF0F5"/>
+        <!-- Decorative Sprinkles & Frosting -->
+        <circle cx="50" cy="125" r="4" fill="#FFD86B"/>
+        <circle cx="80" cy="135" r="4" fill="#5FB8FF"/>
+        <circle cx="115" cy="125" r="4" fill="#FFF"/>
+        <circle cx="145" cy="135" r="4" fill="#FFD86B"/>
+        <circle cx="70" cy="75" r="3" fill="#FFD86B"/>
+        <circle cx="105" cy="75" r="3" fill="#FF5FA2"/>
+        <circle cx="130" cy="75" r="3" fill="#5FB8FF"/>
+        <!-- Cake Stand -->
+        <ellipse cx="100" cy="152" rx="85" ry="8" fill="#FFD86B" opacity="0.9"/>
+      </svg>
+    </div>
+
+    <div class="cake-instructions" id="cakeInstruction">
+      🕯️ The candles are burning bright! Click the button below to blow them out:
+    </div>
+
+    <div style="margin-top: 14px; display: flex; gap: 12px; justify-content: center;">
+      <button class="btn" id="blowCandlesBtn">💨 Blow Out Candles! 🕯️</button>
+      <button class="btn btn-outline" id="relightCandlesBtn" style="display: none;">🔥 Relight Candles</button>
+    </div>
+
+    <div class="wish-granted-msg" id="wishGrantedMsg">
+      ✨ <b>WISH GRANTED!</b> ✨<br/>
+      May your year be filled with endless happiness, excitement, and unforgettable memories! 💝
+    </div>
+  </div>
+
+  <!-- HEARTFELT BIRTHDAY MESSAGE CARD -->
   <div class="message">
-    To <b>Gurnoor</b> — my <b>best sister ever</b>. 💖<br/>
-    The world became a little brighter the day you were born, and every single year
-    since, you've filled our lives with laughter, love, and the best kind of chaos.
-    Thank you for being the most amazing sister anyone could ask for.<br/><br/>
-    May your day be as beautiful, kind, and unforgettable as you are.
-    Keep shining, keep smiling — today the whole world celebrates <b>YOU</b>! 🎉
+    To <span class="highlight">Gurnoor</span> — my <b>best sister ever</b>. 💖<br/><br/>
+    The world became 100x brighter and infinitely more fun the day you were born. Every single year since, you've filled our lives with laughter, warmth, and the best kind of energy. Thank you for being the most amazing, supportive, and incredible sister anyone could ask for.<br/><br/>
+    May your day be as beautiful, kind, and unforgettable as you are. Keep shining, keep smiling — today the whole universe celebrates <b>YOU</b>! 👑🎉
   </div>
 
-  <!-- Add your photos: drop image files in the same folder and update the src below -->
+  <!-- POLAROID PHOTO GALLERY -->
+  <h2 class="section-heading">📸 Sister Memories & Vibes</h2>
+  <div class="section-sub">Click any photo to zoom in! (Drop photo1.jpg - photo4.jpg into the folder to customize)</div>
+
   <div class="gallery">
-    <div class="photo"><img src="photo1.jpg" alt="Gurnoor 1" onerror="this.parentNode.innerHTML='<span>📷<br>photo1.jpg</span>'"></div>
-    <div class="photo"><img src="photo2.jpg" alt="Gurnoor 2" onerror="this.parentNode.innerHTML='<span>📷<br>photo2.jpg</span>'"></div>
-    <div class="photo"><img src="photo3.jpg" alt="Gurnoor 3" onerror="this.parentNode.innerHTML='<span>📷<br>photo3.jpg</span>'"></div>
-    <div class="photo"><img src="photo4.jpg" alt="Gurnoor 4" onerror="this.parentNode.innerHTML='<span>📷<br>photo4.jpg</span>'"></div>
+    <!-- Photo 1 -->
+    <div class="polaroid" onclick="openPhotoModal('photo1.jpg', '#1 Queen of Cool 👑')">
+      <div class="polaroid-img-wrap">
+        <img src="photo1.jpg" alt="Gurnoor 1" onerror="this.parentNode.innerHTML=`
+          <div class='polaroid-placeholder'>
+            <div class='ph-icon'>👑</div>
+            <div class='ph-title'>Queen of Cool</div>
+            <div class='ph-sub'>photo1.jpg</div>
+          </div>`">
+      </div>
+      <div class="polaroid-caption">#1 Queen of Cool 👑</div>
+    </div>
+
+    <!-- Photo 2 -->
+    <div class="polaroid" onclick="openPhotoModal('photo2.jpg', '#2 Best Sister Ever 💕')">
+      <div class="polaroid-img-wrap">
+        <img src="photo2.jpg" alt="Gurnoor 2" onerror="this.parentNode.innerHTML=`
+          <div class='polaroid-placeholder'>
+            <div class='ph-icon'>💖</div>
+            <div class='ph-title'>Best Sister Ever</div>
+            <div class='ph-sub'>photo2.jpg</div>
+          </div>`">
+      </div>
+      <div class="polaroid-caption">#2 Best Sister Ever 💕</div>
+    </div>
+
+    <!-- Photo 3 -->
+    <div class="polaroid" onclick="openPhotoModal('photo3.jpg', '#3 Unstoppable Vibe ⚡')">
+      <div class="polaroid-img-wrap">
+        <img src="photo3.jpg" alt="Gurnoor 3" onerror="this.parentNode.innerHTML=`
+          <div class='polaroid-placeholder'>
+            <div class='ph-icon'>⚡</div>
+            <div class='ph-title'>Unstoppable Vibe</div>
+            <div class='ph-sub'>photo3.jpg</div>
+          </div>`">
+      </div>
+      <div class="polaroid-caption">#3 Unstoppable Vibe ⚡</div>
+    </div>
+
+    <!-- Photo 4 -->
+    <div class="polaroid" onclick="openPhotoModal('photo4.jpg', '#4 Pure Joy ✨')">
+      <div class="polaroid-img-wrap">
+        <img src="photo4.jpg" alt="Gurnoor 4" onerror="this.parentNode.innerHTML=`
+          <div class='polaroid-placeholder'>
+            <div class='ph-icon'>🌟</div>
+            <div class='ph-title'>Pure Joy</div>
+            <div class='ph-sub'>photo4.jpg</div>
+          </div>`">
+      </div>
+      <div class="polaroid-caption">#4 Pure Joy ✨</div>
+    </div>
   </div>
 
-  <div>
-    <button class="btn" id="musicBtn">🎵 Play Birthday Song</button>
-    <button class="btn" id="confettiBtn">🎉 More Confetti!</button>
+  <!-- INTERACTIVE SURPRISE GIFT BOXES -->
+  <h2 class="section-heading">🎁 Open Your Surprise Gifts!</h2>
+  <div class="section-sub">Click each gift card below to unwrap your special birthday bonuses:</div>
+
+  <div class="gifts-grid">
+    <!-- Gift 1 -->
+    <div class="gift-card" onclick="this.classList.add('opened'); playPopSound();">
+      <div class="gift-box-icon">🏆</div>
+      <div class="gift-card-title">VIP Sister Award</div>
+      <div class="gift-card-hint">✨ Click to Unwrap Award ✨</div>
+      <div class="gift-content">
+        <b>OFFICIAL CERTIFICATE:</b><br/>
+        Awarded to <b>GURNOOR</b> for Outstanding Sisterhood, Legendary Sense of Humor, and Being Naturally Awesome Every Single Day!
+      </div>
+    </div>
+
+    <!-- Gift 2 -->
+    <div class="gift-card" onclick="this.classList.add('opened'); playPopSound();">
+      <div class="gift-box-icon">🎟️</div>
+      <div class="gift-card-title">Birthday Coupon Book</div>
+      <div class="gift-card-hint">✨ Click to Unwrap Coupons ✨</div>
+      <div class="gift-content">
+        <b>REDEEMABLE ANYTIME FOR:</b><br/>
+        • 1x Free Treat / Boba / Coffee 🧋<br/>
+        • 1x Movie / Show Night Choice 🎬<br/>
+        • 1x Win Any Argument Without Question 👑
+      </div>
+    </div>
+
+    <!-- Gift 3 -->
+    <div class="gift-card" onclick="this.classList.add('opened'); playPopSound();">
+      <div class="gift-box-icon">💌</div>
+      <div class="gift-card-title">Secret Sister Note</div>
+      <div class="gift-card-hint">✨ Click to Read Note ✨</div>
+      <div class="gift-content">
+        <b>FROM YOUR BIGGEST FAN:</b><br/>
+        No matter how much we tease each other, having you as a sister is the greatest gift in the world. Have an absolute blast today!
+      </div>
+    </div>
   </div>
 
-  <footer>Made with 💜 for Gurnoor — the best sister ever.</footer>
+  <!-- PARTY CONTROL PANEL -->
+  <div class="party-controls">
+    <div class="controls-title">🎛️ Interactive Party Soundboard & Effects</div>
+    <div class="btn-group">
+      <button class="btn" id="musicBtn">
+        🎵 Play Birthday Song
+        <span class="eq-bars" id="eqBars">
+          <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+        </span>
+      </button>
+      <button class="btn btn-mint" id="hornBtn">📯 Party Horn Blast!</button>
+      <button class="btn btn-purple" id="confettiBtn">🎉 Confetti Cannon</button>
+      <button class="btn btn-outline" id="balloonStormBtn">🎈 Balloon Storm</button>
+      <button class="btn btn-outline" id="resetTimerBtn" title="Relocks the 24h timer to preview the countdown again">
+        🔄 Relock 24h Timer (Demo)
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    Made with 💜 for <b>Gurnoor</b> — the best sister ever.<br/>
+    The 24-hour single day timer has unlocked and stays open forever!
+  </footer>
 </section>
 
+<!-- CONFETTI CANVAS -->
 <canvas id="confetti"></canvas>
 
-<script>
-  /* ===== CONFIG ===== */
-  // Birthday target: 14 August. Set the time it should unlock (local time).
-  const NAME = "GURNOOR";
-  function getTarget() {
-    const now = new Date();
-    let year = now.getFullYear();
-    let target = new Date(year, 7, 14, 0, 0, 0, 0); // month 7 = August
-    if (now > target) target = new Date(year + 1, 7, 14, 0, 0, 0, 0); // next year if already passed
-    return target;
-  }
-  const TARGET = getTarget();
+<!-- GENERAL POPUP MODAL (For Sister Facts & Photo Zoom) -->
+<div class="modal-overlay" id="generalModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title" id="modalTitle">✨ Special Notice ✨</div>
+    <div class="modal-body" id="modalBody">Modal content goes here.</div>
+    <button class="btn" onclick="closeModal()">Awesome! 🎉</button>
+  </div>
+</div>
 
-  /* ===== STARS ===== */
+<script>
+  /* =========================================================================
+   * CONFIG & 1-DAY (24-HOUR) SINGLE-DAY TIMER LOGIC
+   *
+   * Requirement:
+   * "the timer must run for a single day after that it stays unlocked"
+   *
+   * How it works:
+   * - A 24-hour (86,400,000 ms) timer is initialized on first visit and saved to localStorage.
+   * - Once the countdown hits 0 (or is unlocked via Demo button), we set
+   *   `gurnoor_birthday_unlocked = 'true'` in localStorage.
+   * - From that point forward, visiting the page ALWAYS stays unlocked immediately!
+   * ========================================================================= */
+  const NAME = "GURNOOR";
+  const TIMER_KEY = "gurnoor_timer_target_v3";
+  const START_KEY = "gurnoor_timer_start_v3";
+  const UNLOCKED_KEY = "gurnoor_birthday_unlocked_v3";
+  const ONE_DAY_MS = 24 * 60 * 60 * 1000; // Single day (24 hours in milliseconds)
+
+  function getTimerState() {
+    const isUnlocked = localStorage.getItem(UNLOCKED_KEY) === "true";
+    if (isUnlocked) {
+      return { unlocked: true, target: 0, start: 0 };
+    }
+
+    let target = localStorage.getItem(TIMER_KEY);
+    let start = localStorage.getItem(START_KEY);
+
+    if (!target || !start || isNaN(target) || isNaN(start)) {
+      start = Date.now();
+      target = start + ONE_DAY_MS;
+      localStorage.setItem(START_KEY, start);
+      localStorage.setItem(TIMER_KEY, target);
+    }
+
+    return {
+      unlocked: false,
+      start: parseInt(start, 10),
+      target: parseInt(target, 10)
+    };
+  }
+
+  /* ===== STARS BACKGROUND ===== */
   (function makeStars() {
     const wrap = document.getElementById('stars');
     for (let i = 0; i < 90; i++) {
@@ -319,83 +1225,281 @@
     }
   })();
 
-  /* ===== COUNTDOWN ===== */
+  /* ===== CLICK SPARKLES EVERYWHERE ===== */
+  window.addEventListener('click', (e) => {
+    // Avoid triggering too many sparkles when clicking UI buttons
+    if (e.target.closest('button') || e.target.closest('.polaroid') || e.target.closest('.gift-card')) return;
+    createClickSparkles(e.clientX, e.clientY);
+  });
+
+  function createClickSparkles(x, y) {
+    const emojis = ['✨', '💖', '🌟', '🎉', '💜', '⚡'];
+    for (let i = 0; i < 6; i++) {
+      const sp = document.createElement('div');
+      sp.className = 'click-spark';
+      sp.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      sp.style.left = x + 'px';
+      sp.style.top = y + 'px';
+      const angle = (Math.PI * 2 / 6) * i + (Math.random() * 0.4 - 0.2);
+      const dist = 40 + Math.random() * 40;
+      sp.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+      sp.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 800);
+    }
+  }
+
+  /* ===== COUNTDOWN ENGINE ===== */
   const elDays = document.getElementById('days');
   const elHours = document.getElementById('hours');
   const elMinutes = document.getElementById('minutes');
   const elSeconds = document.getElementById('seconds');
   const cdSection = document.getElementById('countdown');
   const bdSection = document.getElementById('birthday');
+  const progressBar = document.getElementById('progressBar');
+  const progressText = document.getElementById('progressText');
 
   const pad = n => String(n).padStart(2, '0');
 
+  let revealed = false;
+  let timerFrame = null;
+
   function tick() {
-    const diff = TARGET - new Date();
-    if (diff <= 0) { reveal(); return; }
+    const state = getTimerState();
+    if (state.unlocked) {
+      reveal(true);
+      return;
+    }
+
+    const now = Date.now();
+    const diff = state.target - now;
+
+    if (diff <= 0) {
+      reveal(false);
+      return;
+    }
+
     const d = Math.floor(diff / 86400000);
     const h = Math.floor((diff % 86400000) / 3600000);
     const m = Math.floor((diff % 3600000) / 60000);
     const s = Math.floor((diff % 60000) / 1000);
+
     elDays.textContent = pad(d);
     elHours.textContent = pad(h);
     elMinutes.textContent = pad(m);
     elSeconds.textContent = pad(s);
-    requestAnimationFrame(() => setTimeout(tick, 250));
+
+    // Calculate progress of the single day
+    const elapsed = now - state.start;
+    const total = state.target - state.start;
+    let pct = Math.min(100, Math.max(0, Math.floor((elapsed / total) * 100)));
+    if (isNaN(pct)) pct = 0;
+    progressBar.style.width = pct + '%';
+    progressText.textContent = `${pct}% of Single-Day Countdown Completed`;
+
+    timerFrame = setTimeout(tick, 250);
   }
 
-  let revealed = false;
-  function reveal() {
+  function reveal(silent = false) {
     if (revealed) return;
     revealed = true;
+    if (timerFrame) clearTimeout(timerFrame);
+
+    // Persist unlocked state in localStorage: after 1 day it STAYS unlocked
+    localStorage.setItem(UNLOCKED_KEY, "true");
+
     cdSection.style.display = 'none';
     bdSection.classList.add('show');
     startBalloons();
-    launchConfetti(220);
-    document.getElementById('cdSub').textContent = "It's here!";
+
+    if (!silent) {
+      launchConfetti(280);
+      playCheerSound();
+    }
   }
 
-  // If already past the date when page loads, reveal immediately.
-  if (new Date() >= TARGET) {
-    reveal();
+  // Check state immediately on load
+  const initialState = getTimerState();
+  if (initialState.unlocked || Date.now() >= initialState.target) {
+    reveal(true);
   } else {
     tick();
+    startWaitingBalloons();
   }
+
+  /* ===== DEMO CONTROLS (SKIP & RESET) ===== */
+  document.getElementById('skipTimerBtn').addEventListener('click', () => {
+    playPopSound();
+    reveal(false);
+  });
+
+  document.getElementById('resetTimerBtn').addEventListener('click', () => {
+    if (confirm("Reset the 24-hour single-day countdown? (Great for demoing the waiting screen!)")) {
+      localStorage.removeItem(UNLOCKED_KEY);
+      const start = Date.now();
+      const target = start + ONE_DAY_MS;
+      localStorage.setItem(START_KEY, start);
+      localStorage.setItem(TIMER_KEY, target);
+      location.reload();
+    }
+  });
+
+  /* ===== FUN WAITING ZONE: POP-ABLE BALLOONS ===== */
+  let poppedCount = 0;
+  const balloonScoreBadge = document.getElementById('balloonScoreBadge');
+
+  function startWaitingBalloons() {
+    const emojis = ['🎈', '💖', '🌟', '🎊', '🎉', '💜'];
+    const interval = setInterval(() => {
+      if (revealed) {
+        clearInterval(interval);
+        return;
+      }
+      const b = document.createElement('div');
+      b.className = 'pop-balloon';
+      b.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      b.style.left = (5 + Math.random() * 85) + 'vw';
+      b.style.animationDuration = (7 + Math.random() * 5) + 's';
+
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playPopSound();
+        createClickSparkles(e.clientX, e.clientY);
+        b.remove();
+        poppedCount++;
+        balloonScoreBadge.textContent = `🎈 Balloons Popped: ${poppedCount}`;
+        balloonScoreBadge.style.transform = 'scale(1.15)';
+        setTimeout(() => balloonScoreBadge.style.transform = 'scale(1)', 200);
+      });
+
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 12000);
+    }, 1800);
+  }
+
+  /* ===== SISTER COMPLIMENT FACT MACHINE ===== */
+  const SISTER_FACTS = [
+    "👑 <b>Fact #1:</b> Gurnoor was officially voted 'Best Sister in the Galaxy' by unanimous family decision!",
+    "⚡ <b>Fact #2:</b> 10% Sweet, 90% Unstoppable Awesomeness. Handles every challenge like a true queen!",
+    "☀️ <b>Fact #3:</b> Her smile has been scientifically proven to brighten rooms 100% faster than electricity.",
+    "🏆 <b>Fact #4:</b> Holds the world record for being the most supportive, fun, and chaotic sister ever.",
+    "💖 <b>Fact #5:</b> Warning — extreme levels of coolness and good vibes detected whenever she's around!"
+  ];
+
+  document.getElementById('complimentBtn').addEventListener('click', () => {
+    playPopSound();
+    const fact = SISTER_FACTS[Math.floor(Math.random() * SISTER_FACTS.length)];
+    openModal("✨ Verified Gurnoor Fact ✨", fact);
+  });
+
+  /* ===== INTERACTIVE CAKE CANDLES BLOWING ===== */
+  let candlesBlown = false;
+  const blowBtn = document.getElementById('blowCandlesBtn');
+  const relightBtn = document.getElementById('relightCandlesBtn');
+  const cakeInstruction = document.getElementById('cakeInstruction');
+  const wishGrantedMsg = document.getElementById('wishGrantedMsg');
+  const candles = [
+    document.getElementById('candle1'),
+    document.getElementById('candle2'),
+    document.getElementById('candle3')
+  ];
+
+  function blowOutCandles() {
+    if (candlesBlown) return;
+    candlesBlown = true;
+    playBlowSound();
+
+    candles.forEach((c, idx) => {
+      setTimeout(() => {
+        const flame = c.querySelector('.candle-flame');
+        if (flame) flame.classList.add('blown');
+        c.classList.add('is-blown');
+      }, idx * 180);
+    });
+
+    setTimeout(() => {
+      launchConfetti(260);
+      playCheerSound();
+      cakeInstruction.innerHTML = "✨ <b>WOOHOO!</b> All candles blown out! Make a wish! ✨";
+      wishGrantedMsg.classList.add('show');
+      blowBtn.style.display = 'none';
+      relightBtn.style.display = 'inline-flex';
+    }, 600);
+  }
+
+  function relightCandles() {
+    candlesBlown = false;
+    playPopSound();
+    candles.forEach(c => {
+      const flame = c.querySelector('.candle-flame');
+      if (flame) flame.classList.remove('blown');
+      c.classList.remove('is-blown');
+    });
+    wishGrantedMsg.classList.remove('show');
+    cakeInstruction.innerHTML = "🕯️ The candles are burning bright! Click the button below to blow them out:";
+    blowBtn.style.display = 'inline-flex';
+    relightBtn.style.display = 'none';
+  }
+
+  blowBtn.addEventListener('click', blowOutCandles);
+  relightBtn.addEventListener('click', relightCandles);
+  document.getElementById('cakeStage').addEventListener('click', () => {
+    if (!candlesBlown) blowOutCandles();
+    else relightCandles();
+  });
 
   /* ===== BALLOONS ===== */
   function startBalloons() {
-    const emojis = ['🎈','🎉','💖','🎊','🌟','💜'];
+    const emojis = ['🎈','🎉','💖','🎊','🌟','💜','👑'];
     setInterval(() => {
+      if (!revealed) return;
       const b = document.createElement('div');
       b.className = 'balloon';
       b.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-      b.style.left = Math.random() * 95 + 'vw';
-      b.style.animationDuration = (6 + Math.random() * 6) + 's';
-      b.style.fontSize = (2 + Math.random() * 2) + 'rem';
+      b.style.left = Math.random() * 92 + 'vw';
+      b.style.animationDuration = (7 + Math.random() * 6) + 's';
+      b.style.fontSize = (2.2 + Math.random() * 1.8) + 'rem';
       document.body.appendChild(b);
       setTimeout(() => b.remove(), 13000);
-    }, 700);
+    }, 900);
   }
 
-  /* ===== CONFETTI ===== */
+  document.getElementById('balloonStormBtn').addEventListener('click', () => {
+    playPopSound();
+    for (let i = 0; i < 25; i++) {
+      setTimeout(() => {
+        const b = document.createElement('div');
+        b.className = 'balloon';
+        const emojis = ['🎈','🎉','💖','🎊','🌟','💜','👑'];
+        b.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        b.style.left = Math.random() * 95 + 'vw';
+        b.style.animationDuration = (4 + Math.random() * 4) + 's';
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 9000);
+      }, i * 120);
+    }
+  });
+
+  /* ===== CONFETTI ENGINE ===== */
   const canvas = document.getElementById('confetti');
   const ctx = canvas.getContext('2d');
   let parts = [];
   function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
-  resize(); addEventListener('resize', resize);
+  resize(); window.addEventListener('resize', resize);
 
   function launchConfetti(count) {
-    const colors = ['#ff5fa2','#8a5cff','#5fb8ff','#ffd86b','#ff8f5f','#5fffa8'];
+    const colors = ['#ff4785','#7b2cbf','#4cc9f0','#ffd166','#ff9cd2','#06d6a0'];
     for (let i = 0; i < count; i++) {
       parts.push({
         x: Math.random() * canvas.width,
         y: -20 - Math.random() * canvas.height,
-        w: 6 + Math.random() * 8,
-        h: 10 + Math.random() * 10,
+        w: 7 + Math.random() * 8,
+        h: 12 + Math.random() * 12,
         c: colors[Math.floor(Math.random() * colors.length)],
-        vx: -2 + Math.random() * 4,
-        vy: 2 + Math.random() * 4,
+        vx: -3 + Math.random() * 6,
+        vy: 2.5 + Math.random() * 5,
         rot: Math.random() * Math.PI,
-        vr: -0.2 + Math.random() * 0.4
+        vr: -0.25 + Math.random() * 0.5
       });
     }
     if (!animating) { animating = true; animateConfetti(); }
@@ -413,7 +1517,7 @@
       ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
       ctx.restore();
     });
-    parts = parts.filter(p => p.y < canvas.height + 30);
+    parts = parts.filter(p => p.y < canvas.height + 40);
     if (parts.length || animating) {
       if (parts.length === 0) animating = false;
       requestAnimationFrame(animateConfetti);
@@ -422,44 +1526,205 @@
     }
   }
 
-  document.getElementById('confettiBtn').addEventListener('click', () => launchConfetti(160));
+  document.getElementById('confettiBtn').addEventListener('click', () => {
+    playPopSound();
+    launchConfetti(220);
+  });
 
-  /* ===== HAPPY BIRTHDAY SONG (Web Audio, no files needed) ===== */
-  let audioCtx = null, playing = false;
-  function playSong() {
+  /* ===== MODAL SYSTEM (FACTS & PHOTO ZOOM) ===== */
+  const generalModal = document.getElementById('generalModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+
+  function openModal(title, contentHtml) {
+    modalTitle.innerHTML = title;
+    modalBody.innerHTML = contentHtml;
+    generalModal.classList.add('active');
+  }
+
+  function openPhotoModal(imgSrc, caption) {
+    playPopSound();
+    const content = `
+      <img src="${imgSrc}" class="modal-img" alt="${caption}" onerror="this.style.display='none';">
+      <div style="font-family:'Fredoka',sans-serif;font-size:1.3rem;color:#ffd166;">${caption}</div>
+      <div style="font-size:0.85rem;opacity:0.8;margin-top:8px;">
+        To replace this photo, save your image as <b>${imgSrc}</b> in the website folder!
+      </div>
+    `;
+    openModal("📸 Sister Gallery", content);
+  }
+
+  function closeModal() {
+    generalModal.classList.remove('active');
+  }
+
+  generalModal.addEventListener('click', (e) => {
+    if (e.target === generalModal) closeModal();
+  });
+
+  /* ===== WEB AUDIO SOUNDBOARD (100% IN-BROWSER SYNTHESIS) ===== */
+  let audioCtx = null;
+  function initAudio() {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
-    // Happy Birthday melody (public domain) — [freqHz, beats]
-    const C4=261.63,D4=293.66,E4=329.63,F4=349.23,G4=392.00,A4=440.00,B4=493.88,C5=523.25;
-    const D5=587.33,E5=659.25,F5=698.46,G5=783.99;
+  }
+
+  // Pop / Click Sound
+  function playPopSound() {
+    try {
+      initAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(450, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.09);
+    } catch(e) {}
+  }
+
+  // Candle Blow Whoosh Sound
+  function playBlowSound() {
+    try {
+      initAudio();
+      // Generate noise buffer for blowing wind
+      const bufferSize = audioCtx.sampleRate * 0.5;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.15));
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(800, audioCtx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.4);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+
+      noise.connect(filter).connect(gain).connect(audioCtx.destination);
+      noise.start();
+    } catch(e) {}
+  }
+
+  // Celebratory Chord Sound
+  function playCheerSound() {
+    try {
+      initAudio();
+      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+      notes.forEach((freq, idx) => {
+        setTimeout(() => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.85);
+        }, idx * 75);
+      });
+    } catch(e) {}
+  }
+
+  // Party Horn Sound
+  document.getElementById('hornBtn').addEventListener('click', () => {
+    playPartyHorn();
+    launchConfetti(80);
+    document.body.classList.add('shake-screen');
+    setTimeout(() => document.body.classList.remove('shake-screen'), 500);
+  });
+
+  function playPartyHorn() {
+    try {
+      initAudio();
+      const now = audioCtx.currentTime;
+      [330, 335, 495].forEach((freq) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.linearRampToValueAtTime(freq - 15, now + 0.4);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.5);
+      });
+    } catch(e) {}
+  }
+
+  // Enhanced Happy Birthday Synth Song
+  let songPlaying = false;
+  const musicBtn = document.getElementById('musicBtn');
+  const eqBars = document.getElementById('eqBars');
+
+  function playSong() {
+    if (songPlaying) return;
+    songPlaying = true;
+    initAudio();
+    musicBtn.classList.add('playing');
+    musicBtn.innerHTML = `🎶 Playing Song... <span class="eq-bars playing"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>`;
+
+    const C4=261.63, D4=293.66, E4=329.63, F4=349.23, G4=392.00, A4=440.00, B4=493.88;
+    const C5=523.25, D5=587.33, E5=659.25, F5=698.46, G5=783.99;
+
     const melody = [
       [G4,0.5],[G4,0.5],[A4,1],[G4,1],[C5,1],[B4,2],
       [G4,0.5],[G4,0.5],[A4,1],[G4,1],[D5,1],[C5,2],
       [G4,0.5],[G4,0.5],[G5,1],[E5,1],[C5,1],[B4,1],[A4,1],
-      [F5,0.5],[F5,0.5],[E5,1],[C5,1],[D5,1],[C5,2]
+      [F5,0.5],[F5,0.5],[E5,1],[C5,1],[D5,1],[C5,2.5]
     ];
-    let t = audioCtx.currentTime + 0.1;
-    const beat = 0.42;
+
+    let t = audioCtx.currentTime + 0.05;
+    const beat = 0.38;
+
     melody.forEach(([f, b]) => {
       if (f) {
+        // Main melody
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'triangle';
         osc.frequency.value = f;
-        gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.exponentialRampToValueAtTime(0.25, t + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + b * beat);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.exponentialRampToValueAtTime(0.24, t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + b * beat);
         osc.connect(gain).connect(audioCtx.destination);
         osc.start(t);
-        osc.stop(t + b * beat + 0.05);
+        osc.stop(t + b * beat + 0.04);
+
+        // Soft harmonic synth harmony
+        const osc2 = audioCtx.createOscillator();
+        const gain2 = audioCtx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.value = f * 0.5; // one octave lower
+        gain2.gain.setValueAtTime(0.001, t);
+        gain2.gain.exponentialRampToValueAtTime(0.08, t + 0.03);
+        gain2.gain.exponentialRampToValueAtTime(0.001, t + b * beat);
+        osc2.connect(gain2).connect(audioCtx.destination);
+        osc2.start(t);
+        osc2.stop(t + b * beat + 0.04);
       }
       t += b * beat;
     });
+
+    const totalDuration = (t - audioCtx.currentTime) * 1000;
+    setTimeout(() => {
+      songPlaying = false;
+      musicBtn.classList.remove('playing');
+      musicBtn.innerHTML = `🎵 Play Birthday Song <span class="eq-bars" id="eqBars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>`;
+    }, totalDuration);
   }
-  document.getElementById('musicBtn').addEventListener('click', () => {
-    playSong();
-    document.getElementById('musicBtn').textContent = '🎶 Playing…';
-  });
+
+  musicBtn.addEventListener('click', playSong);
 </script>
 </body>
 </html>
