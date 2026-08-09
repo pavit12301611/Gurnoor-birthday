@@ -18,8 +18,9 @@ A production-ready, interactive surprise birthday website for **GURNOOR** — th
 
 The demo buttons were removed for production — but you still have full control via URL params:
 
-| Link | What it does |
+| Link / Action | What it does |
 |---|---|
+| Press `Ctrl + G` (or type `"ctrl+g"`) | Instantly unlocks the site preview so you can see what it looks like! |
 | `yoursite.com/?preview` | Instantly reveals the birthday screen **without permanently unlocking** your browser — perfect for testing. |
 | `yoursite.com/?relock` | Clears the unlock and sends you back to the countdown screen. |
 

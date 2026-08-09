@@ -122,6 +122,29 @@
     }
   }
 
+  /* ===================== SECRET KEYWORD "ctrl+g" ===================== */
+  var keyBuffer = '';
+  window.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'g') {
+      e.preventDefault();
+      reveal(false, false);
+      showToast('✨ Secret keyword "ctrl+g" activated! Vault preview unlocked! 🎉', 6000);
+      return;
+    }
+
+    if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) {
+      keyBuffer += e.key.toLowerCase();
+      if (keyBuffer.length > 20) keyBuffer = keyBuffer.slice(-20);
+      if (keyBuffer.indexOf('ctrl+g') !== -1 || keyBuffer.indexOf('ctrlg') !== -1) {
+        keyBuffer = '';
+        reveal(false, false);
+        showToast('✨ Secret keyword "ctrl+g" typed! Vault preview unlocked! 🎉', 6000);
+      }
+    }
+  });
+
   /* ===================== COUNTDOWN ENGINE ===================== */
   var revealed = false;
   var timerFrame = null;
