@@ -4,25 +4,22 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<!-- ===== Primary Meta ===== -->
-<title>A Special Surprise for Gurnoor ✨</title>
-<meta name="description" content="A classified surprise vault made for the best sister ever — Gurnoor. It unlocks on her birthday, 14 August, and stays open forever. 🎂" />
+<title>Happy Birthday Gurnoor 🎂</title>
+<meta name="description" content="A handmade multi-room birthday party for Gurnoor — cake, letters, memories, gifts, games and a whole lot of chaos. The best sister ever deserves the best website ever." />
 <meta name="author" content="Her sibling & biggest fan" />
 <meta name="theme-color" content="#240b46" />
 
-<!-- ===== Open Graph / Social ===== -->
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="Gurnoor's Surprise Vault" />
-<meta property="og:title" content="A Special Surprise for Gurnoor 🎁" />
-<meta property="og:description" content="A surprise vault that unlocks on 14 August — her birthday. Countdown is ON! 🎂" />
+<meta property="og:site_name" content="Gurnoor's Birthday Party" />
+<meta property="og:title" content="Happy Birthday Gurnoor 🎂" />
+<meta property="og:description" content="A handmade multi-room birthday party — cake, letters, memories, gifts and games. Tap a door and come in." />
 <meta property="og:url" content="https://pavit12301611.github.io/Gurnoor-birthday/" />
 <meta property="og:image" content="https://pavit12301611.github.io/Gurnoor-birthday/og-image.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="A Special Surprise for Gurnoor 🎁" />
-<meta name="twitter:description" content="A surprise vault that unlocks on 14 August — her birthday. 🎂" />
+<meta name="twitter:title" content="Happy Birthday Gurnoor 🎂" />
+<meta name="twitter:description" content="A handmade multi-room birthday party for the best sister ever." />
 <meta name="twitter:image" content="https://pavit12301611.github.io/Gurnoor-birthday/og-image.jpg" />
 
-<!-- ===== Icons & Fonts ===== -->
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,64 +32,117 @@
 
 <noscript>
   <div class="noscript-note">
-    🎁 This surprise needs JavaScript enabled to unlock. Please enable it and refresh!
+    🎁 This party needs JavaScript. Please enable it and refresh!
   </div>
 </noscript>
 
-<!-- Floating twinkling stars -->
 <div class="stars" id="stars" aria-hidden="true"></div>
 
-<!-- ===================== COUNTDOWN SCREEN ===================== -->
-<main>
-<section id="countdown" aria-label="Surprise countdown">
-  <div class="pill-badge">🎁 Classified Surprise Vault 🎁</div>
-  <h1 class="cd-title">Something Special Is Coming…</h1>
-  <p class="cd-sub">
-    A surprise built just for <b>Gurnoor</b> 💜 — the vault unlocks on her
-    <b>birthday</b> and stays open <b>forever</b>.
-  </p>
-  <div class="date-badge">🗓️ Unlocks: 14 August 2026 • Midnight</div>
+<!-- ===================== TOP NAV ===================== -->
+<header class="topnav" id="topnav">
+  <button class="nav-logo" data-page="home" type="button" aria-label="Go home">🎂 Gurnoor</button>
 
-  <div class="timer-container">
-    <p class="sr-only">The surprise unlocks on 14 August 2026 at midnight.</p>
+  <nav class="nav-links" aria-label="Party rooms">
+    <button data-page="home" type="button">Home</button>
+    <button data-page="cake" type="button">Cake</button>
+    <button data-page="letter" type="button">Letter</button>
+    <button data-page="memories" type="button">Memories</button>
+    <button data-page="gifts" type="button">Gifts</button>
+    <button data-page="quiz" type="button">Quiz</button>
+    <button data-page="games" type="button">Games</button>
+    <button data-page="party" type="button">Party</button>
+  </nav>
 
-    <div class="timer" aria-hidden="true">
-      <div class="time-box"><div class="time-num" id="days">00</div><div class="time-label">Days</div></div>
-      <div class="time-box"><div class="time-num" id="hours">00</div><div class="time-label">Hours</div></div>
-      <div class="time-box"><div class="time-num" id="minutes">00</div><div class="time-label">Minutes</div></div>
-      <div class="time-box"><div class="time-num" id="seconds">00</div><div class="time-label">Seconds</div></div>
-    </div>
+  <div class="nav-progress" id="navProgress" title="Rooms explored" aria-live="polite">0/7</div>
+</header>
 
-    <!-- Progress bar -->
-    <div class="progress-wrap" aria-hidden="true">
-      <div class="progress-bar" id="progressBar">
-        <div class="progress-icon">🚀</div>
-      </div>
-    </div>
-    <div class="progress-label" id="progressText">Counting down to the big day 🎂</div>
-  </div>
+<main id="app">
 
-  <!-- Interactive waiting zone -->
-  <div class="waiting-zone">
-    <button class="btn btn-outline" id="complimentBtn" type="button">✨ Sister Fact Generator</button>
-    <div class="score-badge" id="balloonScoreBadge">🎈 Balloons Popped: 0</div>
-  </div>
-
-  <p class="cd-note">
-    💡 <b>Tip:</b> Click anywhere for sparkle fireworks, or pop the floating balloons while you wait!
-  </p>
-</section>
-
-<!-- ===================== BIRTHDAY CELEBRATION SCREEN ===================== -->
-<section id="birthday" aria-label="Birthday celebration">
-  <div class="unlocked-banner">🎉 The Vault Is Open — It's Her Day! 🎉</div>
-
+<!-- ===================== HOME ===================== -->
+<section class="page active" id="page-home" aria-label="Welcome">
+  <div class="pill-badge">🎉 The party is OPEN — no waiting 🎉</div>
   <h1 class="hb-title">Happy Birthday</h1>
   <div class="hb-name">GURNOOR</div>
+  <p class="lede">
+    A handmade party with <b>7 rooms</b> built just for you.
+    Blow out candles, unwrap gifts, flip through memories, ace a quiz,
+    pop some balloons — and then dance. Tap a door. The universe is already celebrating <b>YOU</b>.
+  </p>
 
-  <!-- Interactive cake with blowable candles -->
+  <div class="photo-strip" aria-hidden="true">
+    <img src="768136507_4503734343227274_2982901101565485141_n.png" alt="" />
+    <img src="766736353_1453665836512009_8803907648882265557_n.jpg" alt="" />
+    <img src="759808960_27720408070962843_7857891165099661904_n.png" alt="" />
+    <img src="768648642_1089563383980372_2496084874228859943_n.jpg" alt="" />
+  </div>
+
+  <div class="tour-row">
+    <button class="btn" id="startTourBtn" type="button">🚪 Start the Full Tour</button>
+    <button class="btn btn-outline" id="homeConfettiBtn" type="button">🎊 Confetti, Immediately</button>
+  </div>
+
+  <h2 class="section-heading">Pick a door</h2>
+  <p class="section-sub">Every room is a different kind of birthday chaos. Visit them all to unlock a secret.</p>
+
+  <div class="room-grid">
+    <button class="room-card" data-page="cake" type="button">
+      <span class="room-icon">🎂</span>
+      <span class="room-title">The Cake</span>
+      <span class="room-desc">Blow out the candles. Make the wish. Relight them just because you can.</span>
+      <span class="room-go">Enter →</span>
+    </button>
+    <button class="room-card" data-page="letter" type="button">
+      <span class="room-icon">💌</span>
+      <span class="room-title">The Letter</span>
+      <span class="room-desc">A note from your biggest fan. No teasing. Well… almost no teasing.</span>
+      <span class="room-go">Read →</span>
+    </button>
+    <button class="room-card" data-page="memories" type="button">
+      <span class="room-icon">📸</span>
+      <span class="room-title">Memories</span>
+      <span class="room-desc">Vogue energy, Golden Temple glow, snow chaos, red-coat icon.</span>
+      <span class="room-go">Look →</span>
+    </button>
+    <button class="room-card" data-page="gifts" type="button">
+      <span class="room-icon">🎁</span>
+      <span class="room-title">Gifts</span>
+      <span class="room-desc">Four boxes. One official award. Coupons you can actually redeem.</span>
+      <span class="room-go">Unwrap →</span>
+    </button>
+    <button class="room-card" data-page="quiz" type="button">
+      <span class="room-icon">👑</span>
+      <span class="room-title">The Quiz</span>
+      <span class="room-desc">Five questions. One correct answer every time: you.</span>
+      <span class="room-go">Play →</span>
+    </button>
+    <button class="room-card" data-page="games" type="button">
+      <span class="room-icon">🎮</span>
+      <span class="room-title">Arcade</span>
+      <span class="room-desc">Pop balloons. Flip cards. High scores are a love language.</span>
+      <span class="room-go">Play →</span>
+    </button>
+    <button class="room-card room-card-wide" data-page="party" type="button">
+      <span class="room-icon">🎉</span>
+      <span class="room-title">The Party Room</span>
+      <span class="room-desc">Birthday song. Party horn. Spin-the-wheel fortunes. Confetti cannon with no safety off.</span>
+      <span class="room-go">Let’s go →</span>
+    </button>
+  </div>
+
+  <footer>
+    Made with 💜 for <b>Gurnoor</b> — the best sister ever.<br/>
+    Open on her birthday, <b>14 August</b> — and every day after. 🎉
+  </footer>
+</section>
+
+<!-- ===================== CAKE ===================== -->
+<section class="page" id="page-cake" aria-label="Birthday cake">
+  <div class="page-kicker">Room 1 of 7</div>
+  <h1 class="page-title">Make a wish</h1>
+  <p class="page-sub">The candles are yours. Blow them out — or click the cake like a chaos gremlin.</p>
+
   <div class="cake-section">
-    <div class="cake-stage" id="cakeStage" title="Click the candles to blow them out!">
+    <div class="cake-stage" id="cakeStage" title="Click the cake to blow the candles out!">
       <div class="candles-wrap">
         <div class="candle" id="candle1">
           <div class="candle-flame"></div>
@@ -125,124 +175,287 @@
     </div>
 
     <div class="cake-instructions" id="cakeInstruction">
-      🕯️ The candles are burning bright! Click the button below to blow them out:
+      🕯️ Three candles, one birthday girl. Ready when you are.
     </div>
 
-    <div style="margin-top: 14px; display: flex; gap: 12px; justify-content: center;">
-      <button class="btn" id="blowCandlesBtn" type="button">💨 Blow Out Candles! 🕯️</button>
-      <button class="btn btn-outline" id="relightCandlesBtn" type="button" style="display: none;">🔥 Relight Candles</button>
+    <div class="inline-actions">
+      <button class="btn" id="blowCandlesBtn" type="button">💨 Blow Out Candles</button>
+      <button class="btn btn-outline" id="relightCandlesBtn" type="button" hidden>🔥 Relight</button>
     </div>
 
     <div class="wish-granted-msg" id="wishGrantedMsg" role="status">
       ✨ <b>WISH GRANTED!</b> ✨<br/>
-      May your year be filled with endless happiness, excitement, and unforgettable memories! 💝
+      May this year be louder, kinder, and more unforgettable than the last. 💝
     </div>
   </div>
 
-  <!-- Heartfelt message -->
-  <div class="message">
-    To <span class="highlight">Gurnoor</span> — my <b>best sister ever</b>. 💖<br/><br/>
-    The world became 100x brighter and infinitely more fun the day you were born. Every single year since, you've filled our lives with laughter, warmth, and the best kind of energy. Thank you for being the most amazing, supportive, and incredible sister anyone could ask for.<br/><br/>
-    May your day be as beautiful, kind, and unforgettable as you are. Keep shining, keep smiling — today the whole universe celebrates <b>YOU</b>! 👑🎉
+  <div class="page-nav">
+    <button class="btn btn-outline" data-page="home" type="button">← Home</button>
+    <button class="btn" data-page="letter" type="button">Next: The Letter →</button>
   </div>
+</section>
 
-  <!-- Polaroid gallery -->
-  <h2 class="section-heading">📸 Sister Memories &amp; Vibes</h2>
-  <p class="section-sub">Click any photo to zoom in! (Drop photo1.jpg – photo4.jpg into the folder to customize)</p>
+<!-- ===================== LETTER ===================== -->
+<section class="page" id="page-letter" aria-label="Birthday letter">
+  <div class="page-kicker">Room 2 of 7</div>
+  <h1 class="page-title">A letter for you</h1>
+  <p class="page-sub">From the person who has known you the longest and is still your biggest fan.</p>
+
+  <article class="letter-card">
+    <div class="letter-seal">💜</div>
+    <p class="letter-meta">To Gurnoor · On her birthday</p>
+    <div class="letter-body" id="letterBody">
+      <p>To <span class="highlight">Gurnoor</span> — my <b>best sister ever</b>.</p>
+      <p>The world got 100× brighter the day you were born. Every year since, you’ve filled the house with laughter, chaos, warmth, and the kind of energy you can’t buy.</p>
+      <p>Thank you for being the most supportive, funny, fashionable, and unstoppable sister anyone could ask for. Vogue cover one day, Golden Temple glow the next, snowball-in-your-hands menace the day after — you really do the most, and you make it look easy.</p>
+      <p>May your day be as beautiful, kind, and extra as you are. Keep shining. Keep smiling. Today the whole universe is on your side.</p>
+      <p class="letter-sign">Happy birthday.<br/>Love you always. 👑</p>
+    </div>
+    <button class="btn btn-outline" id="rereadLetterBtn" type="button">✨ Read it again</button>
+  </article>
+
+  <div class="page-nav">
+    <button class="btn btn-outline" data-page="cake" type="button">← Cake</button>
+    <button class="btn" data-page="memories" type="button">Next: Memories →</button>
+  </div>
+</section>
+
+<!-- ===================== MEMORIES ===================== -->
+<section class="page" id="page-memories" aria-label="Photo memories">
+  <div class="page-kicker">Room 3 of 7</div>
+  <h1 class="page-title">Sister memories</h1>
+  <p class="page-sub">Click any photo to zoom. These are not just pictures — they’re evidence you are the main character.</p>
 
   <div class="gallery">
-    <div class="polaroid" data-img="photo1.jpg" data-caption="#1 Queen of Cool 👑" role="button" tabindex="0" aria-label="Zoom photo: Queen of Cool">
+    <div class="polaroid" data-img="768136507_4503734343227274_2982901101565485141_n.png" data-caption="Main character. Vogue knew. 👑" role="button" tabindex="0" aria-label="Zoom photo: Vogue cover">
       <div class="polaroid-img-wrap">
-        <img src="photo1.jpg" alt="Gurnoor — Queen of Cool" loading="lazy" />
+        <img src="768136507_4503734343227274_2982901101565485141_n.png" alt="Gurnoor in a floral lehenga under a Vogue-style floral arch" />
       </div>
-      <div class="polaroid-caption">#1 Queen of Cool 👑</div>
+      <div class="polaroid-caption">Wedding of the Year 👑</div>
     </div>
 
-    <div class="polaroid" data-img="photo2.jpg" data-caption="#2 Best Sister Ever 💕" role="button" tabindex="0" aria-label="Zoom photo: Best Sister Ever">
+    <div class="polaroid" data-img="766736353_1453665836512009_8803907648882265557_n.jpg" data-caption="Golden Temple glow. Peace looks good on you. ✨" role="button" tabindex="0" aria-label="Zoom photo: Golden Temple">
       <div class="polaroid-img-wrap">
-        <img src="photo2.jpg" alt="Gurnoor — Best Sister Ever" loading="lazy" />
+        <img src="766736353_1453665836512009_8803907648882265557_n.jpg" alt="Gurnoor standing barefoot by the Golden Temple sarovar" />
       </div>
-      <div class="polaroid-caption">#2 Best Sister Ever 💕</div>
+      <div class="polaroid-caption">Blessed &amp; glowing ✨</div>
     </div>
 
-    <div class="polaroid" data-img="photo3.jpg" data-caption="#3 Unstoppable Vibe ⚡" role="button" tabindex="0" aria-label="Zoom photo: Unstoppable Vibe">
+    <div class="polaroid" data-img="759808960_27720408070962843_7857891165099661904_n.png" data-caption="Snow in her hands, grin on her face, zero chill. ❄️" role="button" tabindex="0" aria-label="Zoom photo: snow day">
       <div class="polaroid-img-wrap">
-        <img src="photo3.jpg" alt="Gurnoor — Unstoppable Vibe" loading="lazy" />
+        <img src="759808960_27720408070962843_7857891165099661904_n.png" alt="Gurnoor holding a pile of snow and laughing" />
       </div>
-      <div class="polaroid-caption">#3 Unstoppable Vibe ⚡</div>
+      <div class="polaroid-caption">Chaos in the snow ❄️</div>
     </div>
 
-    <div class="polaroid" data-img="photo4.jpg" data-caption="#4 Pure Joy ✨" role="button" tabindex="0" aria-label="Zoom photo: Pure Joy">
+    <div class="polaroid" data-img="768648642_1089563383980372_2496084874228859943_n.jpg" data-caption="Red coat. Pink clip. Mirror selfie of a legend. 💅" role="button" tabindex="0" aria-label="Zoom photo: red coat">
       <div class="polaroid-img-wrap">
-        <img src="photo4.jpg" alt="Gurnoor — Pure Joy" loading="lazy" />
+        <img src="768648642_1089563383980372_2496084874228859943_n.jpg" alt="Gurnoor in a red coat taking a mirror selfie" />
       </div>
-      <div class="polaroid-caption">#4 Pure Joy ✨</div>
+      <div class="polaroid-caption">Fashion icon 💅</div>
     </div>
   </div>
 
-  <!-- Surprise gifts -->
-  <h2 class="section-heading">🎁 Open Your Surprise Gifts!</h2>
-  <p class="section-sub">Click each gift card below to unwrap your special birthday bonuses:</p>
+  <div class="page-nav">
+    <button class="btn btn-outline" data-page="letter" type="button">← Letter</button>
+    <button class="btn" data-page="gifts" type="button">Next: Gifts →</button>
+  </div>
+</section>
+
+<!-- ===================== GIFTS ===================== -->
+<section class="page" id="page-gifts" aria-label="Birthday gifts">
+  <div class="page-kicker">Room 4 of 7</div>
+  <h1 class="page-title">Unwrap these</h1>
+  <p class="page-sub">Four gifts. Tap each box. Yes, the coupons are legally binding in sibling court.</p>
 
   <div class="gifts-grid">
     <div class="gift-card" role="button" tabindex="0" aria-label="Unwrap the VIP Sister Award">
       <div class="gift-box-icon">🏆</div>
       <div class="gift-card-title">VIP Sister Award</div>
-      <div class="gift-card-hint">✨ Click to Unwrap Award ✨</div>
+      <div class="gift-card-hint">✨ Tap to unwrap ✨</div>
       <div class="gift-content">
-        <b>OFFICIAL CERTIFICATE:</b><br/>
-        Awarded to <b>GURNOOR</b> for Outstanding Sisterhood, Legendary Sense of Humor, and Being Naturally Awesome Every Single Day!
+        <b>OFFICIAL CERTIFICATE</b><br/>
+        Awarded to <b>GURNOOR</b> for Outstanding Sisterhood, Legendary Humor, and Being Naturally Awesome Every Single Day.
       </div>
     </div>
 
     <div class="gift-card" role="button" tabindex="0" aria-label="Unwrap the Birthday Coupon Book">
       <div class="gift-box-icon">🎟️</div>
-      <div class="gift-card-title">Birthday Coupon Book</div>
-      <div class="gift-card-hint">✨ Click to Unwrap Coupons ✨</div>
+      <div class="gift-card-title">Coupon Book</div>
+      <div class="gift-card-hint">✨ Tap to unwrap ✨</div>
       <div class="gift-content">
-        <b>REDEEMABLE ANYTIME FOR:</b><br/>
-        • 1x Free Treat / Boba / Coffee 🧋<br/>
-        • 1x Movie / Show Night Choice 🎬<br/>
-        • 1x Win Any Argument Without Question 👑
+        <b>REDEEM ANYTIME</b><br/>
+        • 1× free treat / boba / coffee 🧋<br/>
+        • 1× movie night, your pick 🎬<br/>
+        • 1× win any argument, no appeals 👑
       </div>
     </div>
 
     <div class="gift-card" role="button" tabindex="0" aria-label="Read the Secret Sister Note">
       <div class="gift-box-icon">💌</div>
-      <div class="gift-card-title">Secret Sister Note</div>
-      <div class="gift-card-hint">✨ Click to Read Note ✨</div>
+      <div class="gift-card-title">Secret Note</div>
+      <div class="gift-card-hint">✨ Tap to unwrap ✨</div>
       <div class="gift-content">
-        <b>FROM YOUR BIGGEST FAN:</b><br/>
-        No matter how much we tease each other, having you as a sister is the greatest gift in the world. Have an absolute blast today!
+        <b>FROM YOUR BIGGEST FAN</b><br/>
+        No matter how much we roast each other, having you as a sister is the greatest gift. Have an absolute blast today.
+      </div>
+    </div>
+
+    <div class="gift-card" role="button" tabindex="0" aria-label="Unwrap the Superpower Card">
+      <div class="gift-box-icon">⚡</div>
+      <div class="gift-card-title">Superpower Card</div>
+      <div class="gift-card-hint">✨ Tap to unwrap ✨</div>
+      <div class="gift-content">
+        <b>REGISTERED ABILITY</b><br/>
+        Main-character aura. Room-brightening smile. The rare talent of looking like a magazine cover on a random Tuesday.
       </div>
     </div>
   </div>
 
-  <!-- Party controls -->
+  <div class="page-nav">
+    <button class="btn btn-outline" data-page="memories" type="button">← Memories</button>
+    <button class="btn" data-page="quiz" type="button">Next: Quiz →</button>
+  </div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section class="page" id="page-quiz" aria-label="Sister quiz">
+  <div class="page-kicker">Room 5 of 7</div>
+  <h1 class="page-title">How well do you know Gurnoor?</h1>
+  <p class="page-sub">Five questions. Trust your gut. The answer is almost always “all of the above.”</p>
+
+  <div class="quiz-wrap" id="quizWrap">
+    <div class="quiz-progress">
+      <div class="quiz-bar" id="quizBar"></div>
+    </div>
+    <p class="quiz-step" id="quizStep">Question 1 of 5</p>
+    <h2 class="quiz-q" id="quizQ"></h2>
+    <div class="quiz-options" id="quizOptions"></div>
+  </div>
+
+  <div class="quiz-result" id="quizResult" hidden>
+    <div class="quiz-trophy">👑</div>
+    <h2 id="quizResultTitle">Certified Icon</h2>
+    <p id="quizResultBody"></p>
+    <button class="btn btn-outline" id="quizRetryBtn" type="button">↻ Play again</button>
+  </div>
+
+  <div class="page-nav">
+    <button class="btn btn-outline" data-page="gifts" type="button">← Gifts</button>
+    <button class="btn" data-page="games" type="button">Next: Arcade →</button>
+  </div>
+</section>
+
+<!-- ===================== GAMES ===================== -->
+<section class="page" id="page-games" aria-label="Party games">
+  <div class="page-kicker">Room 6 of 7</div>
+  <h1 class="page-title">The arcade</h1>
+  <p class="page-sub">Two games. Infinite bragging rights. Pop balloons while you match the cards.</p>
+
+  <div class="games-layout">
+    <div class="game-panel">
+      <h2 class="game-title">🎈 Balloon Pop</h2>
+      <p class="game-hint">Tap <b>Release Balloons</b>, then smash them before they float away.</p>
+      <div class="score-row">
+        <div class="score-badge" id="balloonScoreBadge">Balloons popped: 0</div>
+        <div class="score-badge score-gold" id="balloonBestBadge">Best: 0</div>
+      </div>
+      <div class="inline-actions">
+        <button class="btn" id="releaseBalloonsBtn" type="button">🎈 Release Balloons</button>
+        <button class="btn btn-outline" id="resetBalloonsBtn" type="button">Reset score</button>
+      </div>
+    </div>
+
+    <div class="game-panel">
+      <h2 class="game-title">🃏 Memory Match</h2>
+      <p class="game-hint">Flip two cards. Find the pairs. Four matches wins the round.</p>
+      <div class="score-row">
+        <div class="score-badge" id="memoryMoves">Moves: 0</div>
+        <div class="score-badge score-gold" id="memoryStatus">Find 4 pairs</div>
+      </div>
+      <div class="memory-grid" id="memoryGrid"></div>
+      <button class="btn btn-outline" id="memoryResetBtn" type="button">↻ Shuffle &amp; restart</button>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <button class="btn btn-outline" data-page="quiz" type="button">← Quiz</button>
+    <button class="btn" data-page="party" type="button">Next: Party Room →</button>
+  </div>
+</section>
+
+<!-- ===================== PARTY ===================== -->
+<section class="page" id="page-party" aria-label="Party room">
+  <div class="page-kicker">Room 7 of 7</div>
+  <h1 class="page-title">The party room</h1>
+  <p class="page-sub">Soundboard, fortunes, and a secret that only unlocks if you’ve visited every room.</p>
+
   <div class="party-controls">
-    <div class="controls-title">🎛️ Interactive Party Soundboard &amp; Effects</div>
+    <div class="controls-title">🎛️ Soundboard</div>
     <div class="btn-group">
       <button class="btn" id="musicBtn" type="button">
         🎵 Play Birthday Song
         <span class="eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>
       </button>
-      <button class="btn btn-mint" id="hornBtn" type="button">📯 Party Horn Blast!</button>
+      <button class="btn btn-mint" id="hornBtn" type="button">📯 Party Horn</button>
       <button class="btn btn-purple" id="confettiBtn" type="button">🎉 Confetti Cannon</button>
       <button class="btn btn-outline" id="balloonStormBtn" type="button">🎈 Balloon Storm</button>
     </div>
   </div>
 
+  <div class="wheel-wrap">
+    <h2 class="section-heading">🎡 Spin the birthday wheel</h2>
+    <p class="section-sub">One spin, one fortune. Completely scientific. Not at all made up.</p>
+    <div class="wheel-stage">
+      <div class="wheel-pointer" aria-hidden="true">▼</div>
+      <div class="wheel" id="wheel" aria-hidden="true">
+        <span>Hug</span>
+        <span>Boba</span>
+        <span>Movie</span>
+        <span>Win</span>
+        <span>Dance</span>
+        <span>Icon</span>
+        <span>Cake</span>
+        <span>Wish</span>
+      </div>
+    </div>
+    <button class="btn" id="spinBtn" type="button">🎡 Spin it</button>
+    <p class="wheel-result" id="wheelResult" role="status"></p>
+  </div>
+
+  <div class="secret-box" id="secretBox">
+    <h2>🔒 Secret vault</h2>
+    <p id="secretHint">Visit every room first. The nav counter up top is watching.</p>
+    <button class="btn" id="secretBtn" type="button" hidden>✨ Open the secret</button>
+  </div>
+
+  <div class="page-nav">
+    <button class="btn btn-outline" data-page="games" type="button">← Arcade</button>
+    <button class="btn" data-page="home" type="button">Back to Home</button>
+  </div>
+
   <footer>
     Made with 💜 for <b>Gurnoor</b> — the best sister ever.<br/>
-    Unlocked on her birthday, <b>14 August</b> — and open forever. 🎉
+    Happy birthday. The party doesn’t close. 🎉
   </footer>
 </section>
+
 </main>
 
-<!-- Confetti canvas -->
+<!-- Mobile dock -->
+<nav class="bottom-nav" aria-label="Rooms">
+  <button data-page="home" type="button"><span>🏠</span>Home</button>
+  <button data-page="cake" type="button"><span>🎂</span>Cake</button>
+  <button data-page="letter" type="button"><span>💌</span>Letter</button>
+  <button data-page="memories" type="button"><span>📸</span>Pics</button>
+  <button data-page="gifts" type="button"><span>🎁</span>Gifts</button>
+  <button data-page="quiz" type="button"><span>👑</span>Quiz</button>
+  <button data-page="games" type="button"><span>🎮</span>Play</button>
+  <button data-page="party" type="button"><span>🎉</span>Party</button>
+</nav>
+
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<!-- General popup modal -->
 <div class="modal-overlay" id="generalModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box">
     <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close popup">✕</button>

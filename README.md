@@ -1,89 +1,62 @@
-# 🎂 Gurnoor's Birthday • Surprise Vault (Production) 🎉
+# 🎂 Gurnoor's Birthday Party
 
-A production-ready, interactive surprise birthday website for **GURNOOR** — the best sister ever.
+A handmade, multi-room birthday website for **GURNOOR** — the best sister ever.
 
-**🗓️ The vault unlocks on her birthday: `14 August 2026` (midnight, visitor's local time) — and stays open forever.**
-
----
-
-## ✨ How the Countdown Works (real date, no fake timers)
-
-- Every visitor sees a live countdown: **Days • Hours • Minutes • Seconds** until **14 August 2026, 00:00** in their own time zone, plus a progress bar for the wait.
-- The moment the clock hits midnight on her birthday (or any time after), the site **automatically reveals** the full birthday celebration with confetti + sound.
-- The unlocked state is saved in the browser (`localStorage`), so **future visits go straight to the celebration — it never locks again**.
+No countdown. No waiting. The party is open.
 
 ---
 
-## 🔐 Secret Owner Controls (hidden from the UI)
+## 🚪 Rooms
 
-The demo buttons were removed for production — but you still have full control via URL params:
+Tap a door on the home page, use the top nav (desktop) or the bottom dock (phone), or hit **Start the Full Tour**.
 
-| Link | What it does |
+| Room | What’s inside |
 |---|---|
-| `yoursite.com/?preview` | Instantly reveals the birthday screen **without permanently unlocking** your browser — perfect for testing. |
-| `yoursite.com/?relock` | Clears the unlock and sends you back to the countdown screen. |
+| 🎂 **Cake** | Blow out three candles (or click the cake). Relight anytime. |
+| 💌 **Letter** | A birthday note from her biggest fan. |
+| 📸 **Memories** | Polaroids of the Vogue look, Golden Temple, snow day, red-coat icon. Tap to zoom. |
+| 🎁 **Gifts** | Four unwrap-able cards — award, coupons, secret note, superpower. |
+| 👑 **Quiz** | Five questions. The answer is almost always Gurnoor. |
+| 🎮 **Arcade** | Balloon pop with a high score + a memory-match game. |
+| 🎉 **Party** | Birthday song, party horn, confetti cannon, balloon storm, spin-the-wheel fortunes. |
 
-> Share the **plain link** (no params) with Gurnoor. 😉
-
----
-
-## 🚀 Features
-
-### ⏳ Countdown Screen (until 14 August)
-- 🎁 Classified Surprise Vault theme — space-neon gradient, glassmorphic cards, twinkling stars
-- 🎈 **Pop the Waiting Balloons** mini-game with live score badge
-- ✨ **Sister Fact Generator** popup with verified Gurnoor facts
-- ✨ Click-anywhere sparkle fireworks
-
-### 🎂 Birthday Celebration Screen (from 14 August)
-- 🕯️ **Interactive SVG cake** — blow out the candles (button or click the flames) for smoke wisps, a whoosh sound, a confetti burst and a **WISH GRANTED!** banner; relight anytime
-- 💌 Heartfelt birthday message card
-- 📸 **Polaroid memories gallery** — 4 tilted frames with tape, hover zoom and a lightbox; cute illustrated placeholder shows automatically if a photo file is missing
-- 🎁 **3 unwrap-able gift cards** — VIP Sister Award 🏆, Birthday Coupon Book 🎟️, Secret Sister Note 💌
-- 🎛️ **Party soundboard** — synthesized Happy Birthday melody with equalizer, party horn (with screen shake), confetti cannon (200+ pieces), balloon storm — all sounds generated in-browser via Web Audio, no audio files needed
-
-### 🛠️ Production quality
-- Clean split: `index.html` + `css/styles.css` + `js/app.js` (no inline scripts)
-- SEO + social sharing: Open Graph / Twitter cards, meta description, favicon
-- Accessibility: semantic landmarks, keyboard-operable gallery/gifts/modals, focus management, `prefers-reduced-motion` support
-- Performance: deferred script, lazy-loaded images, animations paused when the tab is hidden, lighter effects on small screens
-- Custom `404.html` for GitHub Pages, `robots.txt`, `.nojekyll`
+Visit all **7 rooms** to unlock the secret vault (the counter in the nav tracks it).
 
 ---
 
-## 📷 Add Your Photos
+## ✨ Extra buttons
 
-Drop pictures into the website root (or repo) named:
+- **Start the Full Tour** — walks cake → letter → memories → gifts → quiz → arcade → party
+- **Confetti, Immediately** — because obviously
+- **Next / Back** on every room
+- **Spin the birthday wheel** — hug, boba, movie night, win-any-argument, etc.
 
-- `photo1.jpg` • `photo2.jpg` • `photo3.jpg` • `photo4.jpg`
-
-If a file is missing, the frame shows a cute placeholder card instead — it never looks broken.
+Sounds are synthesized in the browser. No audio files needed.
 
 ---
 
-## 🚢 Deploy (GitHub Pages)
-
-1. Push this branch and merge it into `main`.
-2. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch **`main`**, folder **`/ (root)`**, Save.
-3. Your site goes live at `https://<username>.github.io/Gurnoor-birthday/` within a minute or two.
-
-### Run locally
+## 🚀 Run locally
 
 ```bash
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+## 🚢 Deploy (GitHub Pages)
+
+1. Push and merge into `main`.
+2. GitHub → **Settings → Pages → Deploy from a branch** → `main` / `(root)`.
+3. Live at `https://<username>.github.io/Gurnoor-birthday/`
+
+Rooms use hash URLs (`#cake`, `#letter`, …) so they work on static hosting.
+
 ---
 
-## ⚙️ Customize
+## 📷 Photos
 
-Everything important lives in the CONFIG block at the top of `js/app.js`:
+The gallery uses the photos already in the repo:
 
-```js
-var NAME = 'GURNOOR';
-var BIRTHDAY = new Date(2026, 7, 14, 0, 0, 0);      // 14 Aug 2026 (month is 0-indexed)
-var COUNTDOWN_START = new Date(2026, 7, 8, 0, 0, 0); // when the countdown campaign starts
-```
-
-Message text, gift contents and captions are plain HTML in `index.html`.
+- Vogue / floral lehenga
+- Golden Temple
+- Snow day
+- Red coat mirror selfie
