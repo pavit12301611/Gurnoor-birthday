@@ -1,48 +1,19 @@
 /* =========================================================================
- * Gurnoor's Birthday — Surprise Vault (production build)
- *
- * Countdown logic:
- * - The vault counts down to Gurnoor's real birthday: 14 August 2026,
- *   midnight, in the visitor's local time zone.
- * - Once the birthday arrives (or the visitor has previously unlocked it),
- *   the celebration screen is shown and the unlocked state is saved in
- *   localStorage, so it STAYS OPEN FOREVER.
- *
- * Owner controls (kept off the UI on purpose — see README):
- * - Open the site with ?preview  to instantly reveal the birthday screen
- *   (preview does NOT permanently unlock your browser).
- * - Open the site with ?relock   to reset back to the countdown screen.
+ * Gurnoor's Birthday — multi-room party
  * ========================================================================= */
 (function () {
   'use strict';
 
-  /* ===================== CONFIG ===================== */
   var NAME = 'GURNOOR';
-  var UNLOCKED_KEY = 'gurnoor_birthday_unlocked_v4';
-
-  // The big moment: 14 August 2026, 00:00 (visitor's local time).
-  var BIRTHDAY = new Date(2026, 7, 14, 0, 0, 0);
-
-  // When the surprise campaign went live — used for the progress bar.
-  var COUNTDOWN_START = new Date(2026, 7, 8, 0, 0, 0);
+  var ROOMS = ['cake', 'letter', 'memories', 'gifts', 'quiz', 'games', 'party'];
+  var PAGES = ['home'].concat(ROOMS);
+  var VISIT_KEY = 'gurnoor_rooms_v1';
+  var BALLOON_BEST_KEY = 'gurnoor_balloon_best';
 
   var REDUCED_MOTION = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ===================== ELEMENTS ===================== */
   var $ = function (id) { return document.getElementById(id); };
-
-  var elDays = $('days');
-  var elHours = $('hours');
-  var elMinutes = $('minutes');
-  var elSeconds = $('seconds');
-  var cdSection = $('countdown');
-  var bdSection = $('birthday');
-  var progressBar = $('progressBar');
-  var progressText = $('progressText');
-  var balloonScoreBadge = $('balloonScoreBadge');
-
-  var pad = function (n) { return String(n).padStart(2, '0'); };
 
   /* ===================== TOAST ===================== */
   function showToast(message, ms) {
@@ -55,33 +26,10 @@
     setTimeout(function () {
       toast.classList.remove('show');
       setTimeout(function () { toast.remove(); }, 400);
-    }, ms || 6000);
+    }, ms || 3200);
   }
 
-  /* ===================== OWNER CONTROLS (?preview / ?relock) ===================== */
-  var params = new URLSearchParams(window.location.search);
-  var previewMode = params.has('preview');
-
-  if (params.has('relock')) {
-    try { localStorage.removeItem(UNLOCKED_KEY); } catch (e) {}
-    showToast('🔒 Vault relocked — reloading the countdown…');
-    setTimeout(function () {
-      window.location.replace(window.location.pathname);
-    }, 900);
-    return;
-  }
-
-  /* ===================== TIMER STATE ===================== */
-  function isAlreadyUnlocked() {
-    try { return localStorage.getItem(UNLOCKED_KEY) === 'true'; }
-    catch (e) { return false; }
-  }
-
-  function persistUnlock() {
-    try { localStorage.setItem(UNLOCKED_KEY, 'true'); } catch (e) {}
-  }
-
-  /* ===================== STARS BACKGROUND ===================== */
+  /* ===================== STARS ===================== */
   (function makeStars() {
     var wrap = $('stars');
     if (!wrap) return;
@@ -100,7 +48,7 @@
 
   /* ===================== CLICK SPARKLES ===================== */
   window.addEventListener('click', function (e) {
-    if (e.target.closest('button, .polaroid, .gift-card, .modal-overlay, a')) return;
+    if (e.target.closest('button, .polaroid, .gift-card, .modal-overlay, .mem-card, a, .quiz-opt, .room-card')) return;
     createClickSparkles(e.clientX, e.clientY);
   });
 
@@ -122,121 +70,114 @@
     }
   }
 
-  /* ===================== COUNTDOWN ENGINE ===================== */
-  var revealed = false;
-  var timerFrame = null;
+  /* ===================== VISITS / SECRET ===================== */
+  var visited = {};
+  try {
+    visited = JSON.parse(localStorage.getItem(VISIT_KEY) || '{}') || {};
+  } catch (e) { visited = {}; }
 
-  function tick() {
-    if (revealed) return;
-
-    var now = Date.now();
-    var diff = BIRTHDAY.getTime() - now;
-
-    if (diff <= 0) {
-      reveal(false, true);
-      return;
-    }
-
-    var d = Math.floor(diff / 86400000);
-    var h = Math.floor((diff % 86400000) / 3600000);
-    var m = Math.floor((diff % 3600000) / 60000);
-    var s = Math.floor((diff % 60000) / 1000);
-
-    elDays.textContent = pad(d);
-    elHours.textContent = pad(h);
-    elMinutes.textContent = pad(m);
-    elSeconds.textContent = pad(s);
-
-    // Progress of the wait (site launch -> birthday).
-    var total = BIRTHDAY.getTime() - COUNTDOWN_START.getTime();
-    var elapsed = now - COUNTDOWN_START.getTime();
-    var pct = Math.min(100, Math.max(0, Math.floor((elapsed / total) * 100)));
-    if (isNaN(pct)) pct = 0;
-    progressBar.style.width = pct + '%';
-    progressText.textContent = pct + '% closer to the big day 🎂';
-
-    timerFrame = setTimeout(tick, 250);
+  function persistVisits() {
+    try { localStorage.setItem(VISIT_KEY, JSON.stringify(visited)); } catch (e) {}
   }
 
-  function reveal(silent, persist) {
-    if (revealed) return;
-    revealed = true;
-    if (timerFrame) clearTimeout(timerFrame);
+  function roomsDone() {
+    return ROOMS.every(function (r) { return visited[r]; });
+  }
 
-    // Persist unlocked state so future visits go straight to the party
-    // (skipped for ?preview mode so the owner's browser stays "locked").
-    if (persist) persistUnlock();
-
-    cdSection.style.display = 'none';
-    bdSection.classList.add('show');
-    document.title = '🎉 Happy Birthday ' + NAME.charAt(0) + NAME.slice(1).toLowerCase() + '! 🎂';
-    startBalloons();
-
-    if (!silent) {
-      launchConfetti(280);
-      playCheerSound();
+  function updateProgress() {
+    var n = ROOMS.filter(function (r) { return visited[r]; }).length;
+    var el = $('navProgress');
+    if (el) {
+      el.textContent = n + '/7';
+      el.classList.toggle('is-done', n === 7);
+    }
+    var box = $('secretBox');
+    var hint = $('secretHint');
+    var btn = $('secretBtn');
+    if (!box) return;
+    if (n === 7) {
+      box.classList.add('is-ready');
+      hint.textContent = 'You walked every room. The vault is open.';
+      btn.hidden = false;
+    } else {
+      box.classList.remove('is-ready');
+      hint.textContent = 'Visit every room first. You have ' + n + ' of 7. The counter up top is watching.';
+      btn.hidden = true;
     }
   }
 
-  // Initial state on load.
-  if (previewMode) {
-    reveal(true, false);
-    showToast('👀 Preview mode — unlocked for your eyes only! Share the normal link with Gurnoor 😉', 8000);
-  } else if (isAlreadyUnlocked() || Date.now() >= BIRTHDAY.getTime()) {
-    reveal(true, true);
-  } else {
-    tick();
-    startWaitingBalloons();
-  }
-
-  /* ===================== WAITING-ZONE POP-ABLE BALLOONS ===================== */
-  var poppedCount = 0;
-
-  function startWaitingBalloons() {
-    if (REDUCED_MOTION) return;
-    var emojis = ['🎈', '💖', '🌟', '🎊', '🎉', '💜'];
-    setInterval(function () {
-      if (revealed || document.hidden) return;
-      var b = document.createElement('div');
-      b.className = 'pop-balloon';
-      b.setAttribute('role', 'button');
-      b.setAttribute('aria-label', 'Pop this balloon');
-      b.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-      b.style.left = (5 + Math.random() * 85) + 'vw';
-      b.style.animationDuration = (7 + Math.random() * 5) + 's';
-
-      b.addEventListener('click', function (e) {
-        e.stopPropagation();
-        playPopSound();
-        createClickSparkles(e.clientX, e.clientY);
-        b.remove();
-        poppedCount++;
-        balloonScoreBadge.textContent = '🎈 Balloons Popped: ' + poppedCount;
-        balloonScoreBadge.style.transform = 'scale(1.15)';
-        setTimeout(function () { balloonScoreBadge.style.transform = 'scale(1)'; }, 200);
-      });
-
-      document.body.appendChild(b);
-      setTimeout(function () { b.remove(); }, 12000);
-    }, 1800);
-  }
-
-  /* ===================== SISTER FACT MACHINE ===================== */
-  var SISTER_FACTS = [
-    '👑 <b>Fact #1:</b> Gurnoor was officially voted "Best Sister in the Galaxy" by unanimous family decision!',
-    '⚡ <b>Fact #2:</b> 10% sweet, 90% unstoppable awesomeness. Handles every challenge like a true queen!',
-    '☀️ <b>Fact #3:</b> Her smile has been scientifically proven to brighten rooms 100% faster than electricity.',
-    '🏆 <b>Fact #4:</b> Holds the world record for being the most supportive, fun, and chaotic sister ever.',
-    '💖 <b>Fact #5:</b> Warning — extreme levels of coolness and good vibes detected whenever she is around!'
-  ];
-
-  $('complimentBtn').addEventListener('click', function () {
-    playPopSound();
-    var fact = SISTER_FACTS[Math.floor(Math.random() * SISTER_FACTS.length)];
-    openModal('✨ Verified Gurnoor Fact ✨', fact);
+  $('secretBtn').addEventListener('click', function () {
+    playCheerSound();
+    launchConfetti(260);
+    openModal(
+      '👑 Secret unlocked',
+      '<p>You found every room. Official ruling:</p>' +
+      '<p><b>Gurnoor is, and will remain, the best sister in the galaxy.</b></p>' +
+      '<p>This certificate does not expire. Neither does the party.</p>'
+    );
   });
 
-  /* ===================== INTERACTIVE CAKE & CANDLES ===================== */
+  /* ===================== ROUTER ===================== */
+  var currentPage = 'home';
+  var ambientOn = false;
+
+  function showPage(id, push) {
+    if (PAGES.indexOf(id) === -1) id = 'home';
+    currentPage = id;
+
+    document.querySelectorAll('.page').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'page-' + id);
+    });
+    document.querySelectorAll('[data-page]').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-page') === id);
+    });
+
+    if (id !== 'home') {
+      visited[id] = true;
+      persistVisits();
+    }
+    updateProgress();
+
+    document.title = id === 'home'
+      ? 'Happy Birthday Gurnoor 🎂'
+      : (id.charAt(0).toUpperCase() + id.slice(1) + ' · Happy Birthday Gurnoor');
+
+    window.scrollTo(0, 0);
+
+    if (push !== false) {
+      var hash = '#' + id;
+      if (location.hash !== hash) history.pushState({ page: id }, '', hash);
+    }
+
+    if (id === 'home' || id === 'party') startAmbientBalloons();
+    if (id === 'games') startAmbientBalloons();
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-page]');
+    if (!btn) return;
+    e.preventDefault();
+    playPopSound();
+    showPage(btn.getAttribute('data-page'));
+  });
+
+  window.addEventListener('popstate', function () {
+    var id = (location.hash || '#home').slice(1);
+    showPage(id, false);
+  });
+
+  $('startTourBtn').addEventListener('click', function () {
+    playPopSound();
+    launchConfetti(80);
+    showPage('cake');
+  });
+
+  $('homeConfettiBtn').addEventListener('click', function () {
+    playPopSound();
+    launchConfetti(220);
+  });
+
+  /* ===================== CAKE ===================== */
   var candlesBlown = false;
   var blowBtn = $('blowCandlesBtn');
   var relightBtn = $('relightCandlesBtn');
@@ -260,10 +201,10 @@
     setTimeout(function () {
       launchConfetti(260);
       playCheerSound();
-      cakeInstruction.innerHTML = '✨ <b>WOOHOO!</b> All candles blown out! Make a wish! ✨';
+      cakeInstruction.innerHTML = '✨ <b>WOOHOO!</b> Wish locked in. ✨';
       wishGrantedMsg.classList.add('show');
-      blowBtn.style.display = 'none';
-      relightBtn.style.display = 'inline-flex';
+      blowBtn.hidden = true;
+      relightBtn.hidden = false;
     }, 600);
   }
 
@@ -276,9 +217,9 @@
       c.classList.remove('is-blown');
     });
     wishGrantedMsg.classList.remove('show');
-    cakeInstruction.innerHTML = '🕯️ The candles are burning bright! Click the button below to blow them out:';
-    blowBtn.style.display = 'inline-flex';
-    relightBtn.style.display = 'none';
+    cakeInstruction.innerHTML = '🕯️ Three candles, one birthday girl. Ready when you are.';
+    blowBtn.hidden = false;
+    relightBtn.hidden = true;
   }
 
   blowBtn.addEventListener('click', blowOutCandles);
@@ -288,7 +229,17 @@
     else relightCandles();
   });
 
-  /* ===================== GIFT BOXES ===================== */
+  /* ===================== LETTER ===================== */
+  $('rereadLetterBtn').addEventListener('click', function () {
+    playPopSound();
+    var body = $('letterBody');
+    body.style.animation = 'none';
+    void body.offsetWidth;
+    body.style.animation = 'fadeUp 0.7s ease';
+    showToast('Still true the second time. 💜');
+  });
+
+  /* ===================== GIFTS ===================== */
   document.querySelectorAll('.gift-card').forEach(function (card) {
     var open = function () {
       if (!card.classList.contains('opened')) {
@@ -303,7 +254,7 @@
     });
   });
 
-  /* ===================== POLAROID GALLERY ===================== */
+  /* ===================== POLAROIDS ===================== */
   document.querySelectorAll('.polaroid').forEach(function (pol) {
     var img = pol.querySelector('.polaroid-img-wrap img');
     if (img) {
@@ -331,13 +282,234 @@
     });
   });
 
-  /* ===================== AMBIENT CELEBRATION BALLOONS ===================== */
-  var BALLOON_EMOJIS = ['🎈', '🎉', '💖', '🎊', '🌟', '💜', '👑'];
+  /* ===================== QUIZ ===================== */
+  var QUIZ = [
+    {
+      q: 'Gurnoor’s official job title is…',
+      opts: ['Professional vibe curator', 'CEO of being iconic', 'Head of the sister department', 'All of the above'],
+      a: 3
+    },
+    {
+      q: 'The Vogue-arch photo proves what, exactly?',
+      opts: ['She is the main character', 'Florals fear her', 'The camera works for her', 'All of the above'],
+      a: 3
+    },
+    {
+      q: 'If Gurnoor had a registered superpower it would be…',
+      opts: ['Room-brightening smile', 'Looking like a cover on a Tuesday', 'Turning snow into a photoshoot', 'Obviously all of them'],
+      a: 3
+    },
+    {
+      q: 'Best way to celebrate her birthday?',
+      opts: ['Cake + wish', 'Confetti cannon', 'This entire website', 'Yes. All of it.'],
+      a: 3
+    },
+    {
+      q: 'Who is the best sister ever?',
+      opts: ['Gurnoor', 'Gurnoor.', 'GURNOOR', 'Still Gurnoor'],
+      a: 0
+    }
+  ];
 
-  function startBalloons() {
+  var quizIndex = 0;
+  var quizScore = 0;
+  var quizLocked = false;
+
+  function renderQuiz() {
+    quizLocked = false;
+    $('quizWrap').hidden = false;
+    $('quizResult').hidden = true;
+    var item = QUIZ[quizIndex];
+    $('quizStep').textContent = 'Question ' + (quizIndex + 1) + ' of ' + QUIZ.length;
+    $('quizBar').style.width = (((quizIndex) / QUIZ.length) * 100) + '%';
+    $('quizQ').textContent = item.q;
+    var box = $('quizOptions');
+    box.innerHTML = '';
+    item.opts.forEach(function (text, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'quiz-opt';
+      b.textContent = text;
+      b.addEventListener('click', function () { answerQuiz(i, b); });
+      box.appendChild(b);
+    });
+  }
+
+  function answerQuiz(choice, btn) {
+    if (quizLocked) return;
+    quizLocked = true;
+    var item = QUIZ[quizIndex];
+    var opts = $('quizOptions').querySelectorAll('.quiz-opt');
+    opts[item.a].classList.add('correct');
+    if (choice === item.a) {
+      quizScore++;
+      playCheerSound();
+    } else {
+      btn.classList.add('wrong');
+      playPopSound();
+    }
+    setTimeout(function () {
+      quizIndex++;
+      if (quizIndex >= QUIZ.length) finishQuiz();
+      else renderQuiz();
+    }, 700);
+  }
+
+  function finishQuiz() {
+    $('quizWrap').hidden = true;
+    $('quizResult').hidden = false;
+    $('quizBar').style.width = '100%';
+    var title = quizScore === QUIZ.length ? 'Perfect score. Of course.' : 'Certified Gurnoor Scholar';
+    $('quizResultTitle').textContent = title;
+    $('quizResultBody').innerHTML =
+      'You scored <b>' + quizScore + '/' + QUIZ.length + '</b>. ' +
+      (quizScore === QUIZ.length
+        ? 'You clearly know the subject matter: one iconic sister.'
+        : 'Even the “wrong” answers were still about how great she is. That’s the quiz.');
+    launchConfetti(180);
+    playCheerSound();
+  }
+
+  $('quizRetryBtn').addEventListener('click', function () {
+    quizIndex = 0;
+    quizScore = 0;
+    playPopSound();
+    renderQuiz();
+  });
+
+  renderQuiz();
+
+  /* ===================== BALLOON POP ===================== */
+  var poppedCount = 0;
+  var balloonBest = 0;
+  try { balloonBest = parseInt(localStorage.getItem(BALLOON_BEST_KEY) || '0', 10) || 0; } catch (e) {}
+  $('balloonBestBadge').textContent = 'Best: ' + balloonBest;
+
+  function spawnPopBalloon() {
     if (REDUCED_MOTION) return;
-    setInterval(function () {
-      if (!revealed || document.hidden) return;
+    var emojis = ['🎈', '💖', '🌟', '🎊', '🎉', '💜'];
+    var b = document.createElement('div');
+    b.className = 'pop-balloon';
+    b.setAttribute('role', 'button');
+    b.setAttribute('aria-label', 'Pop this balloon');
+    b.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    b.style.left = (5 + Math.random() * 85) + 'vw';
+    b.style.animationDuration = (6 + Math.random() * 5) + 's';
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      playPopSound();
+      createClickSparkles(e.clientX, e.clientY);
+      b.remove();
+      poppedCount++;
+      $('balloonScoreBadge').textContent = 'Balloons popped: ' + poppedCount;
+      if (poppedCount > balloonBest) {
+        balloonBest = poppedCount;
+        $('balloonBestBadge').textContent = 'Best: ' + balloonBest;
+        try { localStorage.setItem(BALLOON_BEST_KEY, String(balloonBest)); } catch (err) {}
+      }
+    });
+    document.body.appendChild(b);
+    setTimeout(function () { b.remove(); }, 12000);
+  }
+
+  $('releaseBalloonsBtn').addEventListener('click', function () {
+    playPopSound();
+    var n = 10;
+    for (var i = 0; i < n; i++) {
+      (function (i) { setTimeout(spawnPopBalloon, i * 180); })(i);
+    }
+  });
+
+  $('resetBalloonsBtn').addEventListener('click', function () {
+    poppedCount = 0;
+    $('balloonScoreBadge').textContent = 'Balloons popped: 0';
+    playPopSound();
+  });
+
+  /* ===================== MEMORY MATCH ===================== */
+  var MEM_ICONS = ['🎂', '👑', '💜', '🎈'];
+  var memoryMoves = 0;
+  var memoryLock = false;
+  var flipped = [];
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function buildMemory() {
+    memoryMoves = 0;
+    memoryLock = false;
+    flipped = [];
+    $('memoryMoves').textContent = 'Moves: 0';
+    $('memoryStatus').textContent = 'Find 4 pairs';
+    var deck = shuffle(MEM_ICONS.concat(MEM_ICONS));
+    var grid = $('memoryGrid');
+    grid.innerHTML = '';
+    deck.forEach(function (icon, idx) {
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'mem-card';
+      card.setAttribute('aria-label', 'Memory card ' + (idx + 1));
+      card.dataset.icon = icon;
+      card.innerHTML = '<span class="mem-back">?</span><span class="mem-face">' + icon + '</span>';
+      card.addEventListener('click', function () { flipMemory(card); });
+      grid.appendChild(card);
+    });
+  }
+
+  function flipMemory(card) {
+    if (memoryLock || card.classList.contains('is-flipped') || card.classList.contains('is-matched')) return;
+    card.classList.add('is-flipped');
+    playPopSound();
+    flipped.push(card);
+    if (flipped.length < 2) return;
+
+    memoryMoves++;
+    $('memoryMoves').textContent = 'Moves: ' + memoryMoves;
+    memoryLock = true;
+
+    if (flipped[0].dataset.icon === flipped[1].dataset.icon) {
+      flipped[0].classList.add('is-matched');
+      flipped[1].classList.add('is-matched');
+      flipped = [];
+      memoryLock = false;
+      var left = $('memoryGrid').querySelectorAll('.mem-card:not(.is-matched)').length;
+      if (left === 0) {
+        $('memoryStatus').textContent = 'You won!';
+        launchConfetti(160);
+        playCheerSound();
+      }
+    } else {
+      setTimeout(function () {
+        flipped[0].classList.remove('is-flipped');
+        flipped[1].classList.remove('is-flipped');
+        flipped = [];
+        memoryLock = false;
+      }, 650);
+    }
+  }
+
+  $('memoryResetBtn').addEventListener('click', function () {
+    playPopSound();
+    buildMemory();
+  });
+  buildMemory();
+
+  /* ===================== AMBIENT BALLOONS ===================== */
+  var BALLOON_EMOJIS = ['🎈', '🎉', '💖', '🎊', '🌟', '💜', '👑'];
+  var ambientTimer = null;
+
+  function startAmbientBalloons() {
+    if (REDUCED_MOTION || ambientOn) return;
+    ambientOn = true;
+    ambientTimer = setInterval(function () {
+      if (document.hidden) return;
+      if (currentPage !== 'home' && currentPage !== 'party' && currentPage !== 'games') return;
       var b = document.createElement('div');
       b.className = 'balloon';
       b.textContent = BALLOON_EMOJIS[Math.floor(Math.random() * BALLOON_EMOJIS.length)];
@@ -346,7 +518,7 @@
       b.style.fontSize = (2.2 + Math.random() * 1.8) + 'rem';
       document.body.appendChild(b);
       setTimeout(function () { b.remove(); }, 13000);
-    }, 900);
+    }, 1100);
   }
 
   $('balloonStormBtn').addEventListener('click', function () {
@@ -367,7 +539,7 @@
     }
   });
 
-  /* ===================== CONFETTI ENGINE ===================== */
+  /* ===================== CONFETTI ===================== */
   var canvas = $('confetti');
   var ctx = canvas.getContext('2d');
   var parts = [];
@@ -408,9 +580,8 @@
       ctx.restore();
     });
     parts = parts.filter(function (p) { return p.y < canvas.height + 40; });
-    if (parts.length) {
-      requestAnimationFrame(animateConfetti);
-    } else {
+    if (parts.length) requestAnimationFrame(animateConfetti);
+    else {
       animating = false;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
@@ -421,7 +592,46 @@
     launchConfetti(220);
   });
 
-  /* ===================== MODAL SYSTEM ===================== */
+  /* ===================== WHEEL ===================== */
+  var PRIZES = [
+    { label: 'Hug', text: 'Free hug, redeemable immediately. No refunds, only extra hugs.' },
+    { label: 'Boba', text: 'Boba / coffee / treat on the house. Sibling tab is open.' },
+    { label: 'Movie', text: 'Movie night: you pick the film. Veto power revoked.' },
+    { label: 'Win', text: 'You win the next argument. Automatically. In writing.' },
+    { label: 'Dance', text: 'Mandatory dance break. The birthday song is already loaded.' },
+    { label: 'Icon', text: 'Official title granted: Main Character of the Year.' },
+    { label: 'Cake', text: 'Extra slice. Hypothetical, spiritual, or actual — your call.' },
+    { label: 'Wish', text: 'One bonus wish. The candles already heard you, but sure.' }
+  ];
+  var wheelAngle = 0;
+  var spinning = false;
+
+  $('spinBtn').addEventListener('click', function () {
+    if (spinning) return;
+    spinning = true;
+    playPopSound();
+    var slice = 360 / PRIZES.length;
+    var pick = Math.floor(Math.random() * PRIZES.length);
+    // Pointer is at the top. Rotate so the center of `pick` lands there.
+    var target = 360 - (pick * slice + slice / 2);
+    var extraTurns = 5 + Math.floor(Math.random() * 3);
+    var currentMod = ((wheelAngle % 360) + 360) % 360;
+    var delta = (target - currentMod + 360) % 360;
+    wheelAngle += extraTurns * 360 + delta;
+    $('wheel').style.transform = 'rotate(' + wheelAngle + 'deg)';
+    $('wheelResult').textContent = 'Spinning…';
+
+    setTimeout(function () {
+      spinning = false;
+      var prize = PRIZES[pick];
+      $('wheelResult').textContent = prize.label + ' — ' + prize.text;
+      launchConfetti(120);
+      playCheerSound();
+      if (prize.label === 'Dance') playSong();
+    }, REDUCED_MOTION ? 200 : 4100);
+  });
+
+  /* ===================== MODAL ===================== */
   var generalModal = $('generalModal');
   var modalTitle = $('modalTitle');
   var modalBody = $('modalBody');
@@ -441,10 +651,7 @@
     var content =
       '<img src="' + imgSrc + '" class="modal-img" alt="' + caption + '" ' +
       'onerror="this.style.display=\'none\';">' +
-      '<div style="font-family:\'Fredoka\',sans-serif;font-size:1.3rem;color:#ffd166;">' + caption + '</div>' +
-      '<div style="font-size:0.85rem;opacity:0.8;margin-top:8px;">' +
-        'To replace this photo, save your image as <b>' + imgSrc + '</b> in the website folder!' +
-      '</div>';
+      '<div style="font-family:\'Fredoka\',sans-serif;font-size:1.2rem;color:#ffd166;">' + caption + '</div>';
     openModal('📸 Sister Gallery', content);
   }
 
@@ -462,7 +669,7 @@
     if (e.key === 'Escape' && generalModal.classList.contains('active')) closeModal();
   });
 
-  /* ===================== WEB AUDIO SOUNDBOARD ===================== */
+  /* ===================== AUDIO ===================== */
   var audioCtx = null;
 
   function initAudio() {
@@ -497,16 +704,13 @@
       }
       var noise = audioCtx.createBufferSource();
       noise.buffer = buffer;
-
       var filter = audioCtx.createBiquadFilter();
       filter.type = 'lowpass';
       filter.frequency.setValueAtTime(800, audioCtx.currentTime);
       filter.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.4);
-
       var gain = audioCtx.createGain();
       gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
-
       noise.connect(filter).connect(gain).connect(audioCtx.destination);
       noise.start();
     } catch (e) {}
@@ -515,7 +719,7 @@
   function playCheerSound() {
     try {
       initAudio();
-      var notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+      var notes = [523.25, 659.25, 783.99, 1046.50];
       notes.forEach(function (freq, idx) {
         setTimeout(function () {
           var osc = audioCtx.createOscillator();
@@ -560,7 +764,6 @@
     }
   });
 
-  /* ===================== HAPPY BIRTHDAY SONG ===================== */
   var songPlaying = false;
   var musicBtn = $('musicBtn');
   var EQ_HTML = '<span class="eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>';
@@ -587,7 +790,6 @@
 
     melody.forEach(function (note) {
       var f = note[0], b = note[1];
-      // Main melody voice
       var osc = audioCtx.createOscillator();
       var gain = audioCtx.createGain();
       osc.type = 'triangle';
@@ -599,7 +801,6 @@
       osc.start(t);
       osc.stop(t + b * beat + 0.04);
 
-      // Soft harmony one octave lower
       var osc2 = audioCtx.createOscillator();
       var gain2 = audioCtx.createGain();
       osc2.type = 'sine';
@@ -623,4 +824,10 @@
   }
 
   musicBtn.addEventListener('click', playSong);
+
+  /* ===================== BOOT ===================== */
+  var start = (location.hash || '#home').slice(1);
+  showPage(start, false);
+  startAmbientBalloons();
+  document.title = 'Happy Birthday ' + NAME.charAt(0) + NAME.slice(1).toLowerCase() + '! 🎂';
 })();
